@@ -1,0 +1,20 @@
+/* Shared title and navigation cue for Home and Work cards only. */
+.work-project-card .work-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.work-project-card .work-card-title-text{min-width:0}
+.work-project-card .work-card-arrow{display:flex;flex:0 0 20px;align-items:center;justify-content:center;height:1.45em;color:var(--brand);transition:transform 200ms ease}
+.work-project-card .work-card-arrow svg{display:block;width:20px;height:20px}
+.work-project-card{cursor:pointer}
+.work-project-card:focus-visible{outline:2px solid var(--brand);outline-offset:5px}
+.work-project-card .project-thumbnail{transition:transform 200ms ease}
+@media(hover:hover) and (pointer:fine){.work-project-card:hover .project-thumbnail{transform:scale(1.02)}.work-project-card:hover .work-card-arrow{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.work-project-card .project-thumbnail,.work-project-card .work-card-arrow{transition:none}.work-project-card:hover .project-thumbnail,.work-project-card:hover .work-card-arrow{transform:none}}
+
+/* Five content-driven rows align peers without a fixed title height. */
+.project-grid .work-project-card{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0;align-content:start;min-width:0}
+.project-grid .work-project-card[hidden]{display:none}
+.project-grid .work-project-card .project-thumbnail{margin-bottom:16px}
+.project-grid .work-project-card .work-card-meta{margin:0 0 8px;align-self:start}
+.project-grid .work-project-card .work-card-title{margin:0;min-height:0;align-self:start}
+.project-grid .work-project-card .work-card-outcome{font-size:.875rem;font-weight:600;color:var(--brand);line-height:1.65;margin:12px 0 0;align-self:start}
+.project-grid .work-project-card .work-card-summary{font-size:.875rem;font-weight:400;color:var(--text-secondary);line-height:1.75;margin:8px 0 0;align-self:start}
+@supports not (grid-template-rows:subgrid){.project-grid .work-project-card{grid-template-rows:repeat(5,auto);grid-row:auto}}

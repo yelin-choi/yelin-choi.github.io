@@ -52,7 +52,7 @@ function renderProjectClinicalDuties(parent) {
 
 function renderProjectClinicalKnowledge(parent) {
   const content = clinicalResearch, el = projectNode, list = projectList, safeLink = safeProjectLink;
-  const knowledge=parent;knowledge.append(el('p','clinical-knowledge-intro',content.knowledgeIntro));const domains=el('div','clinical-domains');content.knowledge.forEach(([title,tags,description])=>{const article=el('article');article.append(el('h3','',title),list(tags,'clinical-tags'),el('p','',description));domains.append(article);});knowledge.append(domains);
+  const knowledge=parent;knowledge.append(el('p','clinical-knowledge-intro',content.knowledgeIntro));const domains=el('div','clinical-domains');content.knowledge.forEach(([title,tags,description])=>{const article=el('article');article.append(el('h3','',title),el('p','clinical-domain-description',description),el('p','clinical-domain-keywords',tags.join(' · ')));domains.append(article);});knowledge.append(domains);
 }
 
 function createProjectLightbox(root) {
@@ -109,6 +109,54 @@ function renderProjectFigure(parent, item, lightbox, gallery = false) {
   parent.append(figure);
 }
 
+// Patient-summary implementation: reuse source artifacts without repeating the home screen.
+function renderPatientImplementation(parent, data, lightbox) {
+  const el = projectNode;
+  parent.classList.add('patient-implementation');
+  const figure = (host, item, className = '') => {
+    const wrap = el('figure', 'patient-artifact ' + className);
+    const button = el('button', 'patient-artifact-button'); button.type = 'button';
+    button.setAttribute('aria-label', item.title + ' 원본 이미지 확대');
+    const img = el('img'); img.src = item.src; img.alt = item.alt || item.title; img.loading = 'lazy';
+    const icon = el('span', 'patient-expand', '⤢'); icon.setAttribute('aria-hidden', 'true');
+    button.append(img, icon); button.addEventListener('click', () => lightbox.show(item));
+    wrap.append(button);
+    if (item.caption) wrap.append(el('figcaption', '', item.caption));
+    host.append(wrap);
+  };
+  parent.append(el('h3', 'patient-implementation-headline', 'PDF로 시작해, 인앱 프로토타입으로 확장했습니다.'));
+  (data.paragraphs || []).forEach(text => parent.append(el('p', 'patient-implementation-summary', text)));
+  const evolution = el('div', 'patient-phase'); evolution.append(el('h3', '', 'Product Evolution'));
+  const cards = el('div', 'patient-evolution-grid');
+  [
+    {step:'STEP 01', title:'PDF MVP', text:'약 500명에게 맞춤형 PDF 요약본 제공', src:'assets/patient-summary-pdf.png', caption:'기존 포트폴리오에 수록된 PDF 요약본 1.0입니다.'},
+    {step:'STEP 02', title:'In-app Prototype', text:'사용자 피드백을 반영한 인앱 확장', src:'assets/patient-summary/prototype-home.png', caption:'NEED에서 제작한 실제 홈 프로토타입입니다. 기존 화면 자료에서 발췌했습니다.'}
+  ].forEach(item => {
+    const card = el('article', 'patient-evolution-card');
+    card.append(el('p', 'patient-step', item.step), el('h4', '', item.title), el('p', 'patient-step-value', item.text));
+    figure(card, item, 'patient-evolution-artifact'); cards.append(card);
+  });
+  evolution.append(cards); parent.append(evolution);
+  const design = data.blocks.find(block => block.title === 'Screen Design');
+  const screen = el('div', 'patient-phase'); screen.append(el('h3', '', design.title), el('p', '', design.text));
+  const flow = el('ol', 'patient-user-flow');
+  ['홈', '치료 타임라인', '치료 경과 상세'].forEach((label, i) => {
+    const item = el('li'); item.append(el('span', '', '0' + (i + 1)), el('strong', '', label)); flow.append(item);
+  });
+  screen.append(flow);
+  figure(screen, {...design.figures[0], src:'assets/patient-summary/prototype-flow.png', alt:'치료 타임라인과 치료 경과 상세·용어 풀이 및 기존 기능 정의. 홈 화면은 상단 Product Evolution에 표시됩니다.'});
+  parent.append(screen);
+  const specs = data.blocks.find(block => block.title === 'Screen Specifications');
+  const specification = el('div', 'patient-phase'); specification.append(el('h3', '', specs.title), el('p', '', specs.text));
+  const disclosure = el('details', 'patient-specifications');
+  const summary = el('summary');
+  summary.append(el('span', 'patient-spec-label', '화면설계서 · 기능명세 및 예외 정책'));
+  const preview = el('img', 'patient-spec-preview'); preview.src = specs.figures[0].src; preview.alt = '화면설계서 미리보기'; preview.loading = 'lazy';
+  summary.append(preview, el('span', 'patient-spec-toggle', '펼쳐보기 / 접기'));
+  disclosure.append(summary); figure(disclosure, specs.figures[0]);
+  specification.append(disclosure, el('p', 'patient-source-note', specs.figures[0].caption)); parent.append(specification);
+}
+
 function renderProjectCommercialStrategy(parent, items) {
   const rows = projectNode('div','commercial-strategy-rows');
   items.forEach(item => {
@@ -147,6 +195,13 @@ function renderProjectDeliverables(parent, items, lightbox) {
 function renderPortfolioProject(root, page) {
   const el = projectNode;
   root.classList.add('project-system');
+  if (page.id === 3) {
+    root.classList.add('operations-case');
+    const palette=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    palette.setAttribute('aria-hidden','true');palette.setAttribute('width','0');palette.setAttribute('height','0');palette.style.position='absolute';
+    palette.innerHTML='<defs><filter id="operations-brand-colors" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".87 0 0 0 .13 0 .694 0 0 .306 0 0 .77 0 .23 0 0 0 1 0"/></filter></defs>';
+    root.append(palette);
+  }
   if (page.type === 'clinical') root.classList.add('clinical-detail');
   if (page.type === 'commercial') root.classList.add('commercial-detail');
   document.title = page.header.title + ' | 최예린 · Yelin Choi';
@@ -177,7 +232,9 @@ function renderPortfolioProject(root, page) {
     const heading = el('h2','detail-editorial-heading'); heading.id = section.id + '-heading';
     heading.append(el('span','detail-section-number',String(index+1).padStart(2,'0')),el('span','detail-section-title',data.title));
     section.append(heading);
-    if (data.kind === 'overview') {
+    if (page.id === 1) {
+      renderTransferCaseSection(section,data.key,page,lightbox);
+    } else if (data.kind === 'overview') {
       page.overview.forEach(text => section.append(el('p','',text)));
       const facts = el('dl','project-overview-facts');
       page.facts.forEach(([label,value]) => { const group = el('div'); group.append(el('dt','',label),el('dd','',value)); facts.append(group); }); section.append(facts);
@@ -193,6 +250,7 @@ function renderPortfolioProject(root, page) {
     } else if (data.kind === 'clinical-trials') renderProjectClinicalTrials(section);
     else if (data.kind === 'clinical-responsibilities') renderProjectClinicalDuties(section);
     else if (data.kind === 'clinical-knowledge') renderProjectClinicalKnowledge(section);
+    else if (data.kind === 'patient-implementation') renderPatientImplementation(section,data,lightbox);
     else if (data.kind === 'commercial-strategy') renderProjectCommercialStrategy(section,data.items);
     else if (data.kind === 'commercial-deliverables') renderProjectDeliverables(section,data.items,lightbox);
     else {
@@ -203,10 +261,14 @@ function renderPortfolioProject(root, page) {
         const feedback = el('div','project-user-feedback');
         feedback.append(el('p','feedback-eyebrow','User Feedback'),el('h3','feedback-heading','환자들이 경험한 변화'));
         const cards=el('div','feedback-grid');
-        data.feedback.forEach(item => {
+        data.feedback.forEach((item,index) => {
           const card = el('article','feedback-card');
-          card.append(el('h4','feedback-value',item.value),el('p','feedback-insight',item.insight),el('p','feedback-attribution',item.attribution));
-          cards.append(card);
+          const avatar=el('div','feedback-avatar',String.fromCharCode(65+index));avatar.setAttribute('aria-hidden','true');
+          const content=el('div','feedback-message');
+          content.append(el('h4','feedback-user','사용자 '+String.fromCharCode(65+index)));
+          const bubble=el('div','feedback-bubble');
+          bubble.append(el('p','feedback-value',item.value),el('p','feedback-insight',item.insight));
+          content.append(bubble);card.append(avatar,content);cards.append(card);
         });
         feedback.append(cards,el('p','feedback-note','기존 사용자 피드백을 익명화해 정리한 인사이트입니다. 직접 인용이 아닙니다.'));
         section.append(feedback);
@@ -218,12 +280,22 @@ function renderPortfolioProject(root, page) {
       sections.forEach((item,i) => { const a=el('a','',String(i+1).padStart(2,'0')+' '+item.title);a.href='#'+sectionId(item.key);nav.append(a); }); content.append(nav);
     }
   });
-  if (page.related?.length) {
+  if (page.id === 1) enhanceTransferCase(root,header,lightbox);
+  const nextId = page.id % projects.length + 1;
+  const nextProject = projects[nextId - 1];
+  if (page.related?.some(item => item.id !== nextId)) {
     const related = el('aside','project-related'); related.setAttribute('aria-label','관련 프로젝트');
-    page.related.forEach(item => {const a=el('a','', '관련 프로젝트 · '+item.label+' →');a.href='project.html?id='+item.id;related.append(a);});content.append(related);
+    page.related.filter(item => item.id !== nextId).forEach(item => {const a=el('a','', '관련 프로젝트 · '+item.label+' →');a.href='project.html?id='+item.id;related.append(a);});content.append(related);
   }
   const navigation = el('nav','project-navigation'); navigation.setAttribute('aria-label','프로젝트 탐색');
-  const all = el('a','button','← 전체 프로젝트로 돌아가기'); all.href='work.html';
-  const next = el('a','button primary','다음 프로젝트 보기 →'); next.href='project.html?id='+(page.id % projects.length + 1);
-  navigation.append(all,next);content.append(navigation);
+  const all = el('a','project-navigation-all','← 전체 프로젝트'); all.href='work.html';
+  navigation.append(all);
+  if (nextProject) {
+    const next = el('a','project-navigation-next'); next.href='project.html?id='+nextId;
+    const title=el('span','project-next-title');
+    const arrow=el('span','project-next-arrow','→');arrow.setAttribute('aria-hidden','true');
+    title.append(el('span','',nextProject[2]),arrow);
+    next.append(el('span','project-next-label','NEXT PROJECT'),title);navigation.append(next);
+  }
+  content.append(navigation);
 }

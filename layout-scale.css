@@ -1,0 +1,4 @@
+/* 100% browser zoom: consistent desktop sizing, full-size mobile typography.
+   Components use rem; keep viewport breakpoints and thin strokes in px. */
+html{font-size:100%}
+@media(min-width:810px){html{font-size:90%}}

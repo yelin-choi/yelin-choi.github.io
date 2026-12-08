@@ -1,0 +1,9 @@
+/* Display-only palette for the original consultation operations artifacts. */
+.operations-case img[src^="assets/consultation-operations/"]{filter:url(#operations-brand-colors)}
+/* Keep original branch hues and diagram semantics; soften saturation only. */
+.operations-case img[src="assets/consultation-operations/patient-user-flow.png"]{filter:saturate(.5) url(#operations-brand-colors)}
+.operations-case img[src="assets/consultation-user-flow.png"]{filter:url(#operations-brand-colors)}
+/* Hide only the baked-in outer gray canvas, leaving original diagrams intact. */
+.operations-case .project-figure .figure-viewport{border:0;background:transparent;border-radius:1rem}
+.operations-case img[src^="assets/consultation-operations/"]{clip-path:inset(.35% round 2.5%);background:#fff}
+.operations-case .project-figure .project-image-button{background:transparent}

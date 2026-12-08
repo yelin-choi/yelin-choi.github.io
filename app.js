@@ -1,5 +1,14 @@
 const grid = document.querySelector('#project-grid');
 const categories = ['전체', ...new Set(projects.map(project => project[0]))];
+// Listing-only copy shared by Home and Work; detail source records stay unchanged.
+const projectCardCopy = [
+  ['의무기록 검토 시간 60~90분 → 5~10분','초진 전 의무기록 검토를 지원하는 의료진용 AI 서비스'],
+  ['서비스 등록 전환율 +5%p','암 환자 약 500명에게 맞춤형 의무기록 요약본 제공'],
+  ['서비스 등록률 +20%p · 상담 처리량 2.2배','신규 사용자 등록 과정 및 상담 운영 프로세스 개선'],
+  ['의료진 미팅 120회+ · 콘텐츠 10종+ · 영업 인력 50명 교육','의료진 세분화부터 제품 메시지 기획, 세일즈 실행 및 영업 지원'],
+  ['상담 피드백 작성 시간 30분 → 5분','상담 품질관리의 수작업과 피드백 편차를 줄이는 자동화 프로세스 설계'],
+  ['유방암 임상연구 8건 운영','글로벌 제약사 및 연구자 주도 임상연구의 환자 관리와 임상 데이터 관리']
+];
 function workCard(project, index) {
   const [category, period, title, description, result] = project;
   const card = document.createElement('a');
@@ -10,10 +19,14 @@ function workCard(project, index) {
     const node = document.createElement(tag); node.className = cls; node.textContent = text; parent.append(node); return node;
   };
   card.append(createProjectThumbnail(index));
-  add('p', 'work-card-meta', `${period.split(' · ')[0]} · ${category}`);
-  add('h2', 'work-card-title', title);
-  add('p', 'work-card-summary', result || description);
-  add('span', 'detail-link', '자세히 보기 →');
+  add('p', 'work-card-meta', index === 5 ? '임상연구' : `${period.split(' · ')[0]} · ${category}`);
+  const heading=add('h2', 'work-card-title', '');
+  add('span','work-card-title-text',title,heading);
+  const arrow=add('span','work-card-arrow','',heading);arrow.setAttribute('aria-hidden','true');
+  arrow.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const [outcome, summary] = projectCardCopy[index] || [result, description];
+  add('p', 'work-card-outcome', outcome);
+  add('p', 'work-card-summary', summary);
   return card;
 }
 if (grid) {
@@ -92,7 +105,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   if (!href || href.startsWith('#')) return;
   const target = new URL(href, location.href);
   if (target.origin === location.origin && target.pathname.endsWith('.html')) {
-    target.searchParams.set('v', '20261208-home-experience-final');
+    target.searchParams.set('v', '20261208-final-release');
     link.setAttribute('href', target.pathname.split('/').pop() + target.search + target.hash);
   }
 });

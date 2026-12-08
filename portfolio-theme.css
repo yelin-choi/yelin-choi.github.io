@@ -1,12 +1,22 @@
 /* Shared brand tokens; artwork is isolated in project-thumbnails.css. */
 :root{--paper:#f8f7f4;--ink:#202923;--brand:#214e3a;--sage:#829b82;--text-secondary:#59665d;--line:#d7dfd7;--muted:#e1ebe3;--surface-sand:#eee7dd;--surface-research:#e3eaed}
-.hero-introduction .hero-copy h1{font-size:clamp(34px,calc(4.7vw - 2px),54px);line-height:1.25;letter-spacing:-.05em;font-weight:700}
-.featured>h2{font-size:32px;line-height:1.4}.work-project-card .work-card-title{font-size:21px;line-height:1.45}.work-project-card .work-card-meta{color:var(--text-secondary)}
+.hero-introduction .hero-copy h1{font-size:clamp(2.125rem,calc(4.7vw - 2px),3.375rem);line-height:1.25;letter-spacing:-.05em;font-weight:700}
+.featured>h2{font-size:2rem;line-height:1.4}.work-project-card .work-card-title{font-size:1.3125rem;line-height:1.45}.work-project-card .work-card-meta{color:var(--text-secondary)}
 .button.primary:hover{background:#183d2d;border-color:#183d2d}
-.how-i-work{border:0!important;background:#f3f3ed;border-radius:16px;padding:28px 24px 32px!important;margin-top:48px!important}
-.how-i-work>h2.editorial-section-heading{font-size:28px;margin-bottom:48px}.how-i-work-grid{column-gap:30px;row-gap:48px}.how-i-work-item{padding-top:26px}.how-i-work-number{display:block;color:var(--brand);font-size:20px;font-weight:600;margin:0 0 16px}.how-i-work .how-i-work-item h3{font-size:22px;margin-bottom:14px}.how-i-work-item p{font-size:16px}.how-i-work .how-i-work-evidence{font-size:14px;color:var(--text-secondary)}
-@media(max-width:809px){.hero-introduction .hero-copy h1{font-size:34px}.featured>h2{font-size:26px}.how-i-work{padding:24px 20px 28px!important}.how-i-work>h2.editorial-section-heading{font-size:25px;margin-bottom:32px}.how-i-work-grid{row-gap:32px}.how-i-work .how-i-work-item h3{font-size:22px}.how-i-work-item p{font-size:15px}.how-i-work .how-i-work-evidence{font-size:13px}}
+.how-i-work{border:0!important;background:#f3f3ed;border-radius:1rem;padding:1.75rem 1.5rem 2rem!important;margin-top:3rem!important}
+.how-i-work>h2.editorial-section-heading{font-size:1.75rem;margin-bottom:3rem}.how-i-work-grid{column-gap:1.875rem;row-gap:3rem}.how-i-work-item{padding-top:1.625rem}.how-i-work-number{display:block;color:var(--brand);font-size:1.25rem;font-weight:600;margin:0 0 1rem}.how-i-work .how-i-work-item h3{font-size:1.375rem;margin-bottom:0.875rem}.how-i-work-item p{font-size:1rem}.how-i-work .how-i-work-evidence{font-size:0.875rem;color:var(--text-secondary)}
+@media(max-width:809px){.hero-introduction .hero-copy h1{font-size:2.125rem}.featured>h2{font-size:1.625rem}.how-i-work{padding:1.5rem 1.25rem 1.75rem!important}.how-i-work>h2.editorial-section-heading{font-size:1.5625rem;margin-bottom:2rem}.how-i-work-grid{row-gap:2rem}.how-i-work .how-i-work-item h3{font-size:1.375rem}.how-i-work-item p{font-size:0.9375rem}.how-i-work .how-i-work-evidence{font-size:0.8125rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* How I Work is a static statement of working principles. */
-.how-i-work{padding-top:24px!important;padding-bottom:24px!important;cursor:default}.how-i-work>h2.editorial-section-heading{margin-bottom:28px}.how-i-work-grid{row-gap:28px}.how-i-work-item{padding-top:18px;cursor:default;transition:none}.how-i-work-number{margin-bottom:8px}.how-i-work .how-i-work-item h3{margin-bottom:10px}.how-i-work .how-i-work-item>p{margin-bottom:0}@media(max-width:809px){.how-i-work{padding-top:24px!important;padding-bottom:24px!important}.how-i-work>h2.editorial-section-heading{margin-bottom:24px}.how-i-work-grid{row-gap:24px}.how-i-work-item{padding-top:16px}}
+.how-i-work{padding-top:1.5rem!important;padding-bottom:1.5rem!important;cursor:default}.how-i-work>h2.editorial-section-heading{margin-bottom:1.75rem}.how-i-work-grid{row-gap:1.75rem}.how-i-work-item{padding-top:1.125rem;cursor:default;transition:none}.how-i-work-number{margin-bottom:0.5rem}.how-i-work .how-i-work-item h3{margin-bottom:0.625rem}.how-i-work .how-i-work-item>p{margin-bottom:0}@media(max-width:809px){.how-i-work{padding-top:1.5rem!important;padding-bottom:1.5rem!important}.how-i-work>h2.editorial-section-heading{margin-bottom:1.5rem}.how-i-work-grid{row-gap:1.5rem}.how-i-work-item{padding-top:1rem}}
+
+.how-i-work .how-i-work-item{border-top:0}.how-i-work+.featured{border-top:0}
+/* Keep Contact distinct while reducing the transition from Selected Work. */
+.featured+.contact.contact-redesign.contact-cards{margin-top:3.5rem;padding-top:4.5rem}@media(max-width:809px){.featured+.contact.contact-redesign.contact-cards{margin-top:3rem;padding-top:3rem}}
+
+/* Shared header type; preserve existing dimensions and responsive layout. */
+.site-header .brand{font-size:18px;font-weight:600}
+.site-header nav{gap:32px;font-size:15px}
+.site-header nav a{font-weight:500}
+.site-header nav a[aria-current="page"]{font-weight:600;color:var(--brand)}

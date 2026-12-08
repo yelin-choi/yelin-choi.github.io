@@ -289,7 +289,7 @@ const clinicalResearch = {
         "ESR1",
         "TMB"
       ],
-      "환자의 임상적·분자적 특성에 따른 환자 분류 및 치료 전략에 대한 이해."
+      "바이오마커에 따른 환자 분류와 치료 대상 환자 선정 기준"
     ],
     [
       "Therapeutic Modalities",
@@ -303,7 +303,7 @@ const clinicalResearch = {
         "Chemotherapy",
         "Radiation Therapy"
       ],
-      "다양한 유방암 치료제의 작용 기전 및 치료 대상 환자군에 대한 이해."
+      "유방암 치료제의 작용 기전과 환자군별 치료 전략"
     ],
     [
       "Diagnostic Technologies",
@@ -312,7 +312,7 @@ const clinicalResearch = {
         "Whole Exome Sequencing (WES)",
         "Molecular Subtyping"
       ],
-      "분자진단 및 유전체 분석 결과가 환자 선정과 치료 전략에 활용되는 방식에 대한 이해."
+      "분자진단 및 유전체 분석 결과가 환자 선정과 치료 결정에 활용되는 방식"
     ],
     [
       "Clinical Research",
@@ -324,10 +324,10 @@ const clinicalResearch = {
         "Post-Marketing Surveillance (PMS)",
         "Good Clinical Practice (GCP)"
       ],
-      "다양한 임상연구 유형 및 프로토콜 기반 연구 운영에 대한 이해."
+      "임상시험 설계 유형과 프로토콜 기반 연구 운영 및 데이터 관리"
     ]
   ],
-  "knowledgeIntro": "직접 개발하거나 분석한 기술이 아니라, 임상연구 운영 과정에서 접하고 이해한 지식입니다.",
+  "knowledgeIntro": "8건의 유방암 임상연구를 운영하며 환자 선정, 진단, 치료 및 임상적 근거에 대한 지식을 쌓았습니다.",
   "notes": {
     "TROPION-Breast03": "TROP2는 연구 치료제의 표적이며, 환자 선정에 필수적인 바이오마커로 단정하지 않습니다.",
     "HER2E-PAM": "PAM50으로 확인한 HER2-enriched 분자 아형은 IHC·ISH 기반 HER2 양성 분류와 구분합니다.",
@@ -338,7 +338,7 @@ const clinicalResearch = {
     "glance": "Research at a Glance",
     "portfolio": "Clinical Trials",
     "responsibilities": "Responsibilities",
-    "knowledge": "Clinical Knowledge",
+    "knowledge": "Clinical Domain Knowledge",
     "takeaways": "Key Takeaways",
     "tableCaption": "담당 유방암 임상연구 8건 · 연구명을 눌러 상세 내용을 확인하세요.",
     "columns": [

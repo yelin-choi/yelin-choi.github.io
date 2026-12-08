@@ -51,7 +51,7 @@ const projectPages = (() => {
       [
         section('problem','The Problem',[s2[0][1]]),
         section('decisions','Key Decisions',[s2[1][1]]),
-        { ...section('implementation','Implementation & Validation',[s2[2][1]]), blocks:[
+        { ...section('implementation','Implementation & Validation',[s2[2][1]]), kind:'patient-implementation', blocks:[
           {title:'Screen Design',text:'PDF MVP의 사용자 피드백을 바탕으로 홈 → 치료 타임라인 → 치료 경과 상세로 이어지는 인앱 화면을 설계했습니다. 연도별·유형별 기록 탐색, 날짜별 쉬운 말 요약, 의학 용어 풀이를 연결하고 Vercel에서 프로토타입을 제작한 뒤 Figma에서 디자이너와 UI를 확정해 개발팀에 전달했습니다.',figures:[
             {src:'assets/patient-summary/screen-spec.png',title:'Screen Design',alt:'홈, 치료 타임라인, 치료 경과 상세와 용어 풀이 화면 및 기능 정의',caption:'S-01 홈·S-02 치료 타임라인은 NEED에서 제작한 실제 프로토타입이며, S-03은 PDF 요약본 내용을 같은 디자인으로 재구성한 화면입니다.',wide:true}
           ]},
@@ -114,7 +114,7 @@ const projectPages = (() => {
       [
         { key:'trials', title:'Clinical Trials', kind:'clinical-trials' },
         { key:'responsibilities', title:'Responsibilities', kind:'clinical-responsibilities' },
-        { key:'knowledge', title:'Clinical Knowledge', kind:'clinical-knowledge' }
+        { key:'knowledge', title:'Clinical Domain Knowledge', kind:'clinical-knowledge' }
       ], clinicalResearch.takeaways)
   };
   pages[1].facts[1][1] = '암종·교수별 골든노트 · AI Agent 구성 · 기술·운영 파일럿 · 임상운영팀 QA';
@@ -146,6 +146,8 @@ const projectPages = (() => {
     ]},
     {title:'Scalable Operating Model',text:'프리랜서 간호사 40명을 채용하고 온보딩 매뉴얼·세션, 운영 SOP를 마련했습니다. 암종과 치료 단계별 상담 시나리오·메시지 템플릿을 통해 상담 품질을 표준화하고 확장 가능한 운영 구조를 구축했습니다.'}
   ];
+  // The same patient journey is already shown with detailed callouts above.
+  pages[3].sections[1].figures = [];
   pages[3].sections[2].paragraphs.push('전화 외 3개 채널로 상담 접근성을 확대하고, 암종·치료 여정에 맞춘 상담 콘텐츠와 인력 운영 체계를 함께 정리했습니다.');
   pages[3].sections[2].figures = [consultationFigure('outcomes-comparison','Before & After','간호사 상담 도입 전후 서비스 등록률 40% → 60%, 일일 상담 처리량 90건 → 200건을 비교한 원본 포트폴리오 자료입니다.')];
   [2,3,5].forEach(id => { pages[id].highlightNote = '수치는 실제 프로젝트 또는 팀 성과이며, 개인 단독 성과가 아닙니다. 공개 가능한 프로젝트 개요만 소개합니다.'; });

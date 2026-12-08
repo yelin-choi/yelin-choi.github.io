@@ -1,0 +1,4 @@
+/* Only clinical research's domain-knowledge section. */
+#clinical-knowledge .clinical-domains article>h3{margin:0 0 .75rem}
+#clinical-knowledge .clinical-domains .clinical-domain-description{margin:0 0 .75rem}
+#clinical-knowledge .clinical-domains .clinical-domain-keywords{margin:0;font-size:.8125rem;line-height:1.8;color:var(--text-secondary);padding:0;border:0;background:transparent;overflow-wrap:anywhere}
