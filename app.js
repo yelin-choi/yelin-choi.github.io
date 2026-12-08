@@ -92,7 +92,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   if (!href || href.startsWith('#')) return;
   const target = new URL(href, location.href);
   if (target.origin === location.origin && target.pathname.endsWith('.html')) {
-    target.searchParams.set('v', '20261208-detail-final');
+    target.searchParams.set('v', '20261208-home-experience-final');
     link.setAttribute('href', target.pathname.split('/').pop() + target.search + target.hash);
   }
 });

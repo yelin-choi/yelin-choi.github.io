@@ -1,0 +1,15 @@
+/* Career Journey: short independent markers and aligned content rows. */
+.career-journey-timeline .career-timeline{background:#f3f3ed;border-radius:14px;padding:24px 20px;gap:26px;align-items:stretch}
+.career-journey-timeline .career-stage{display:grid;grid-template-rows:62px auto 1fr auto auto;align-content:start}
+.career-journey-timeline .career-stage:before,.career-journey-timeline .career-stage:last-child:before{top:38px;left:22%;right:20%;height:1px;width:auto}
+.career-journey-timeline .career-stage:after{top:35px;left:22%;width:7px;height:7px}
+.career-journey-timeline .career-number{margin:0;font-size:16px;line-height:22px}
+.career-journey-timeline .career-domain{margin-bottom:12px;color:var(--text-secondary)}
+.career-journey-timeline .career-role{min-height:3em;margin-bottom:28px}
+.career-journey-timeline .career-company{margin-bottom:8px;color:var(--ink)}
+.career-journey-timeline .career-description{min-height:3.6em;color:var(--text-secondary)}
+@media(max-width:600px){.career-journey-timeline .career-timeline{padding:24px 20px;gap:28px}.career-journey-timeline .career-stage{display:block;padding-left:24px}.career-journey-timeline .career-stage:before,.career-journey-timeline .career-stage:last-child:before{left:3px;right:auto;top:7px;bottom:-35px;width:1px;height:auto}.career-journey-timeline .career-stage:last-child:before{bottom:0}.career-journey-timeline .career-stage:after{left:0;top:7px}.career-journey-timeline .career-number{margin-bottom:8px}.career-journey-timeline .career-role{min-height:0;margin-bottom:12px}.career-journey-timeline .career-description{min-height:0}}
+/* Connect each segment across the column gap at the text's starting edge. */
+@media(min-width:1001px){.career-journey-timeline .career-stage:before{left:0;right:-26px;top:38px}.career-journey-timeline .career-stage:last-child:before{left:0;right:0;top:38px}.career-journey-timeline .career-stage:after{left:0;top:35px}}
+@media(min-width:601px) and (max-width:1000px){.career-journey-timeline .career-stage:before{left:0;right:-26px;top:38px}.career-journey-timeline .career-stage:nth-child(2n):before{right:0}.career-journey-timeline .career-stage:after{left:0;top:35px}}
+@media(max-width:600px){.career-journey-timeline .career-stage{padding-left:24px}.career-journey-timeline .career-stage:before{left:3px;top:7px;bottom:-35px}.career-journey-timeline .career-stage:last-child:before{left:3px;top:7px;bottom:0}.career-journey-timeline .career-stage:after{left:0;top:7px}}
