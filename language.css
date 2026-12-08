@@ -1,0 +1,12 @@
+.language-switcher{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:12px;line-height:1.5}
+.site-header .language-switcher a{font-size:12px;padding:4px 0;color:var(--text-secondary)}
+.site-header .language-switcher a[aria-current=page]{color:var(--brand);font-weight:600}
+.language-switcher a:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+html[lang=en] .hero-introduction h1{font-size:clamp(32px,4vw,54px);line-height:1.15;letter-spacing:-.035em}
+html[lang=en] .career-role{overflow-wrap:normal}
+html[lang=en] .project-system.transfer-case [data-section=highlights] .project-highlight-value{white-space:normal}
+html[lang=en] #clinical-portfolio .clinical-studies thead th{white-space:normal}
+html[lang=en] #clinical-portfolio .clinical-studies thead th:nth-child(1){width:18.5%}
+html[lang=en] #clinical-portfolio .clinical-studies thead th:nth-child(2){width:14%}
+html[lang=en] #clinical-portfolio .clinical-study-panel dd{overflow-wrap:anywhere}
+@media(max-width:600px){.site-header{flex-direction:row;flex-wrap:wrap;align-items:center;row-gap:12px}.site-header>.brand{order:0}.site-header>.language-switcher{order:1;margin-left:auto}.site-header>nav{order:2;flex-basis:100%;gap:16px}}

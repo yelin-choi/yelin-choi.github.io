@@ -59,4 +59,7 @@
 }
 
 .project-system #clinical-portfolio>h2.detail-editorial-heading{font-size:22px}
-@media(min-width:1100px){#clinical-portfolio .clinical-studies{width:calc(100% + 64px);margin-left:-32px}}
+
+
+#clinical-portfolio .clinical-studies{width:100%;margin-left:0}
+#clinical-portfolio .clinical-studies thead th:first-child,#clinical-portfolio .clinical-study-row>th:first-child{padding-left:0}

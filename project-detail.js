@@ -2,7 +2,7 @@
 function projectNode(tag, className = '', text = '') {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (text) node.textContent = text;
+  if (text) node.textContent = portfolioText(text);
   return node;
 }
 function projectList(items, className = '') {
@@ -40,7 +40,7 @@ function renderProjectClinicalTrials(parent) {
     const abbreviation=study.studyType.match(/\(([^)]+)\)/)?.[1]||study.studyType;
     const typeCell=el('td','clinical-type-cell');typeCell.dataset.label=headers[1];
     typeCell.append(el('span','clinical-phase',[study.phase,study.studyName==='KISQALI PMS'?'국내 PMS':abbreviation].filter(Boolean).join(' · ')));row.append(typeCell);
-    const populationLines=[
+    const populationLines=content.populationLines?.[index] || [
       ['ER+/HER2− 진행성 유방암','진행성 질환에 대한 전신치료 경험 없음'],
       ['HR+/HER2− 전이성 유방암 · ESR1 변이','1차 내분비치료·CDK4/6 억제제 병용 중 질병 진행 없이 변이 검출'],
       ['Stage I–III 삼중음성 유방암','선행 전신치료 후 수술 시 유방 또는 액와 림프절에 잔존 침윤암 확인'],
@@ -88,7 +88,7 @@ function renderProjectClinicalKnowledge(parent) {
 
 function createProjectLightbox(root) {
   const dialog = projectNode('dialog', 'project-lightbox');
-  dialog.setAttribute('aria-label', '산출물 이미지 확대');
+  dialog.setAttribute('aria-label', portfolioText('산출물 이미지 확대'));
   const close = projectNode('button', 'button', '닫기'); close.type = 'button';
   const image = projectNode('img');
   const caption = projectNode('p');
@@ -104,8 +104,8 @@ function createProjectLightbox(root) {
   return {
     show(item) {
       imageFrame.classList.toggle('is-rotated', Boolean(item.rotateForDisplay));
-      image.src = item.src; image.alt = item.alt || item.title;
-      caption.textContent = item.caption || item.description || item.title;
+      image.src = item.src; image.alt = portfolioText(item.alt || item.title);
+      caption.textContent = portfolioText(item.caption || item.description || item.title);
       dialog.showModal();
     }
   };
@@ -117,11 +117,11 @@ function renderProjectFigure(parent, item, lightbox, gallery = false) {
   if (item.wide && !gallery) {
     viewport.classList.add('figure-wide'); viewport.tabIndex = 0;
     viewport.setAttribute('role','region');
-    viewport.setAttribute('aria-label', item.title + ' 이미지, 좌우로 스크롤할 수 있습니다');
+    viewport.setAttribute('aria-label', portfolioEnglish ? item.title+' image; scroll horizontally' : item.title + ' 이미지, 좌우로 스크롤할 수 있습니다');
   }
   const button = projectNode(item.expandable===false?'div':'button', 'project-image-button'+(item.expandable===false?' is-static':''));
-  if(item.expandable!==false){button.type='button';button.setAttribute('aria-label',item.title+' 이미지 확대');}
-  const image = projectNode('img'); image.src = item.src; image.alt = item.alt || item.title; image.loading = 'lazy';
+  if(item.expandable!==false){button.type='button';button.setAttribute('aria-label',portfolioEnglish?'Enlarge '+portfolioText(item.title):item.title+' 이미지 확대');}
+  const image = projectNode('img'); image.src = item.src; image.alt = portfolioText(item.alt || item.title); image.loading = 'lazy';
   if (item.rotateForDisplay) button.classList.add('is-rotated');
   const expand=projectNode('span','project-expand','⤢');expand.setAttribute('aria-hidden','true');
   button.append(image);
@@ -143,8 +143,8 @@ function renderPatientImplementation(parent, data, lightbox) {
   const figure = (host, item, className = '') => {
     const wrap = el('figure', 'patient-artifact ' + className);
     const button = el('button', 'patient-artifact-button'); button.type = 'button';
-    button.setAttribute('aria-label', item.title + ' 원본 이미지 확대');
-    const img = el('img'); img.src = item.src; img.alt = item.alt || item.title; img.loading = 'lazy';
+    button.setAttribute('aria-label', portfolioEnglish?'Enlarge '+portfolioText(item.title):item.title + ' 원본 이미지 확대');
+    const img = el('img'); img.src = item.src; img.alt = portfolioText(item.alt || item.title); img.loading = 'lazy';
     const icon = el('span', 'project-expand', '⤢'); icon.setAttribute('aria-hidden', 'true');
     button.append(img, icon); button.addEventListener('click', () => lightbox.show(item));
     wrap.append(button);
@@ -260,7 +260,7 @@ function renderPortfolioProject(root, page) {
   }
   if (page.type === 'clinical') root.classList.add('clinical-detail');
   if (page.type === 'commercial') root.classList.add('commercial-detail');
-  document.title = page.header.title + ' | 최예린 · Yelin Choi';
+  document.title = page.header.title + (portfolioEnglish?' | Yelin Choi':' | 최예린 · Yelin Choi');
   const back = el('a','back-link','← 전체 프로젝트'); back.href = 'work.html'; root.append(back);
   const header = el('header','project-header');
   header.append(el('p','eyebrow',page.header.category),el('h1','',page.header.title));
@@ -342,10 +342,10 @@ function renderPortfolioProject(root, page) {
   const nextId = page.id % projects.length + 1;
   const nextProject = projects[nextId - 1];
   if (page.related?.some(item => item.id !== nextId)) {
-    const related = el('aside','project-related'); related.setAttribute('aria-label','관련 프로젝트');
-    page.related.filter(item => item.id !== nextId).forEach(item => {const a=el('a','', '관련 프로젝트 · '+item.label+' →');a.href='project.html?id='+item.id;related.append(a);});content.append(related);
+    const related = el('aside','project-related'); related.setAttribute('aria-label',portfolioText('관련 프로젝트'));
+    page.related.filter(item => item.id !== nextId).forEach(item => {const a=el('a','', portfolioText('관련 프로젝트')+' · '+item.label+' →');a.href='project.html?id='+item.id;related.append(a);});content.append(related);
   }
-  const navigation = el('nav','project-navigation'); navigation.setAttribute('aria-label','프로젝트 탐색');
+  const navigation = el('nav','project-navigation'); navigation.setAttribute('aria-label',portfolioText('프로젝트 탐색'));
   const all = el('a','project-navigation-all','← 전체 프로젝트'); all.href='work.html';
   navigation.append(all);
   if (nextProject) {
