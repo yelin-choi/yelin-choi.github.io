@@ -285,3 +285,14 @@ if (copy || primaryCopy) {
 }
 const currentPage = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.site-header nav a').forEach(a => { if (a.getAttribute('href') === currentPage) a.setAttribute('aria-current','page'); });
+
+// Keep navigation on the current release when older HTML remains in browser cache.
+document.querySelectorAll('a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+  if (!href || href.startsWith('#')) return;
+  const target = new URL(href, location.href);
+  if (target.origin === location.origin && target.pathname.endsWith('.html')) {
+    target.searchParams.set('v', '20261208-release2');
+    link.setAttribute('href', target.pathname.split('/').pop() + target.search + target.hash);
+  }
+});
