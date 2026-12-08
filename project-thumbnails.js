@@ -13,7 +13,6 @@ function createProjectThumbnail(index) {
  art.className='project-visual work-thumbnail project-thumbnail thumb-art theme-'+visual.theme;
  art.setAttribute('aria-label',visual.message+' · '+visual.status);
  art.innerHTML=visual.html;
- const status=document.createElement('span');status.className='thumb-art-status';status.textContent=visual.status;art.append(status);
  art.querySelectorAll('img').forEach(image=>{image.loading='eager';image.decoding='async';});
  return art;
 }

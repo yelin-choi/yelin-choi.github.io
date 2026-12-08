@@ -183,7 +183,7 @@ Object.assign(projectDetails, {
 });
 
 projectFigures[3] = [{title:'상담 서비스 운영 흐름',src:'assets/consultation-user-flow.png',alt:'신규 사용자 활성화 및 간호사 상담 서비스 운영 흐름',caption:'상담 서비스의 사용자 흐름과 운영 체계입니다.',wide:true}];
-projectFigures[5] = [{title:'상담 QA 리포트',src:'assets/consultation-qa-report.png',alt:'AI Agent를 활용한 상담 품질관리 리포트',caption:'상담 요약·개선점·카테고리 분류 피드백을 구조화한 리포트입니다.'}];
+projectFigures[5] = [{title:'상담 QA 리포트',src:'assets/consultation-qa-report.png',alt:'AI Agent를 활용한 상담 품질관리 리포트',caption:'상담 요약·개선점·카테고리 분류 피드백을 구조화한 리포트입니다. 프로젝트 목록의 AI 워크플로우 썸네일은 실제 제품 화면이 아닌 재구성한 개념도입니다.'}];
 
 // Locale-specific content; the renderer does not contain project copy.
 const commercialProject = {

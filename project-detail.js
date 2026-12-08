@@ -16,7 +16,7 @@ function safeProjectLink(url) {
 
 function renderProjectClinicalTrials(parent) {
   const content = clinicalResearch, el = projectNode, list = projectList, safeLink = safeProjectLink;
-  const table = el('table', 'clinical-studies'); table.append(el('caption','',content.labels.tableCaption));
+  const table = el('table', 'clinical-studies'); table.append(el('caption','',content.labels.tableCaption+' 프로젝트 목록의 8 Studies·바이오마커 그래픽은 연구 경험을 요약한 개념 그래픽입니다.'));
   const showReferences = content.studies.some(study => study.referenceUrl && safeLink(study.referenceUrl));
   const headers = content.labels.columns.slice(0,showReferences ? 7 : 6); const thead = el('thead'); const hr = el('tr'); headers.forEach(label => { const th = el('th','',label); th.scope = 'col'; hr.append(th); }); thead.append(hr); table.append(thead);
   const tbody = el('tbody');
