@@ -1,0 +1,9 @@
+/* Shared brand tokens; artwork is isolated in project-thumbnails.css. */
+:root{--paper:#f8f7f4;--ink:#202923;--brand:#214e3a;--sage:#829b82;--text-secondary:#59665d;--line:#d7dfd7;--muted:#e1ebe3;--surface-sand:#eee7dd;--surface-research:#e3eaed}
+.hero-introduction .hero-copy h1{font-size:clamp(36px,4.7vw,56px);line-height:1.25;letter-spacing:-.05em;font-weight:700}
+.featured>h2{font-size:32px;line-height:1.4}.work-project-card .work-card-title{font-size:21px;line-height:1.45}.work-project-card .work-card-meta{color:var(--text-secondary)}
+.button.primary:hover{background:#183d2d;border-color:#183d2d}
+.how-i-work{border:0!important;background:#f3f3ed;border-radius:16px;padding:28px 24px 32px!important;margin-top:48px!important}
+.how-i-work>h2.editorial-section-heading{font-size:28px;margin-bottom:48px}.how-i-work-grid{column-gap:30px;row-gap:48px}.how-i-work-item{padding-top:26px}.how-i-work-number{display:block;color:var(--brand);font-size:20px;font-weight:600;margin:0 0 16px}.how-i-work .how-i-work-item h3{font-size:22px;margin-bottom:14px}.how-i-work-item p{font-size:16px}.how-i-work .how-i-work-evidence{font-size:14px;color:var(--text-secondary)}
+@media(max-width:809px){.hero-introduction .hero-copy h1{font-size:36px}.featured>h2{font-size:26px}.how-i-work{padding:24px 20px 28px!important}.how-i-work>h2.editorial-section-heading{font-size:25px;margin-bottom:32px}.how-i-work-grid{row-gap:32px}.how-i-work .how-i-work-item h3{font-size:22px}.how-i-work-item p{font-size:15px}.how-i-work .how-i-work-evidence{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

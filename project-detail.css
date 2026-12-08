@@ -1,0 +1,70 @@
+/* Shared project-page system. All rules are scoped away from Home/Work/Experience. */
+.project-system{--project-body-width:740px;--project-section-gap:36px;max-width:850px;margin:0 auto;padding-bottom:64px}
+.project-system>.back-link{margin-bottom:28px;font-size:13px}
+.project-system .project-header{padding:0 0 34px}
+.project-system .project-header>.eyebrow{font-size:12px;color:var(--text-secondary);margin:0 0 14px}
+.project-system .project-header h1{font-size:36px;line-height:1.4;letter-spacing:-.045em;margin:0 0 22px;max-width:830px}
+.project-header-meta{display:flex;flex-wrap:wrap;gap:18px 36px;margin:0 0 22px}
+.project-header-meta>div{display:flex;align-items:baseline;gap:10px;min-width:0}
+.project-header-meta dt{font-size:12px;color:var(--text-secondary)}
+.project-header-meta dd{font-size:14px;margin:0}
+.project-system .project-lead{font-size:19px;line-height:1.75;max-width:var(--project-body-width)}
+.project-system .detail-section{padding:var(--project-section-gap) 0;border-top:1px solid var(--line)}
+.project-system .detail-section>h2.detail-editorial-heading{display:flex;flex-direction:column;gap:7px;font-size:25px;font-weight:600;line-height:1.45;letter-spacing:-.035em;margin:0 0 22px}
+.project-system .detail-section-number{font-size:12px;font-weight:500;line-height:1.5;color:var(--brand);letter-spacing:.05em}
+.project-system .detail-section-title{font-size:inherit;line-height:inherit}
+.project-system .detail-section>p{font-size:16px;line-height:1.85;max-width:var(--project-body-width);margin:0}
+.project-system .detail-section>p+p{margin-top:16px}
+.project-system .detail-section>h3{font-size:18px;line-height:1.5;letter-spacing:-.025em;font-weight:600;margin:24px 0 12px}
+.project-system .detail-section>h3:first-of-type{margin-top:0}
+.project-overview-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;margin:24px 0 0}
+.project-overview-facts dt{font-size:12px;color:var(--text-secondary);margin:0 0 8px}
+.project-overview-facts dd{font-size:14px;line-height:1.8;margin:0}
+.project-highlights{display:grid;grid-template-columns:repeat(var(--highlight-count),minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0}
+.project-highlights>li{min-width:0;padding:0;border:0;background:none}
+.project-highlight-value{display:block;color:var(--brand);font-size:32px;font-weight:600;line-height:1.35;letter-spacing:-.045em;overflow-wrap:break-word}
+.project-highlight-value.is-long{font-size:25px}
+.project-highlight-label{display:block;font-size:14px;line-height:1.7;margin-top:10px}
+.project-highlight-note{display:block;font-size:12px;color:var(--text-secondary);line-height:1.7;margin-top:4px}
+.project-system .detail-section>.project-highlight-context{font-size:12px;line-height:1.8;color:var(--text-secondary);margin-top:20px}
+.project-section-nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-top:1px solid var(--line);padding:20px 0 26px}
+.project-section-nav a{font-size:12px;line-height:1.6;color:var(--brand);text-underline-offset:4px}
+.project-section-nav a:hover{text-decoration:underline}
+.project-system .project-figure{margin:28px 0 0;min-width:0}
+.project-system .figure-viewport{background:transparent;border:1px solid var(--line);border-radius:8px}
+.project-image-button{display:block;appearance:none;padding:0;border:0;background:transparent;width:100%;cursor:zoom-in}
+.project-image-button img{display:block;width:100%;height:auto}
+.project-system .project-figure figcaption{font-size:13px;color:var(--text-secondary);line-height:1.8;margin:12px 0 0}
+.project-system .project-figure figcaption p{font-size:13px;line-height:1.8;margin:0}
+.project-system .figure-enlarge{font-size:12px;margin-top:8px}
+.project-system .project-figure .figure-hint{font-size:12px;color:var(--text-secondary);margin-top:8px}
+.project-deliverable-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.project-system .project-gallery-figure{margin:0}
+.project-gallery-figure .figure-viewport{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.project-gallery-figure .project-image-button{height:100%}
+.project-gallery-figure .project-image-button img{height:100%;object-fit:contain}
+.project-system .project-gallery-figure figcaption h3{font-size:17px;font-weight:600;line-height:1.5;margin:5px 0 8px;letter-spacing:-.025em;color:var(--ink)}
+.project-system .project-figure .project-caption-type{font-size:12px;color:var(--text-secondary)}
+.project-deliverable-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:24px 0 0}
+.project-deliverable-index:first-child{margin-top:0}
+.project-deliverable-index li{border-top:1px solid var(--line);padding-top:14px;min-width:0}
+.project-deliverable-index .project-caption-type{font-size:12px;color:var(--text-secondary)}
+.project-deliverable-index h3{font-size:16px;font-weight:500;line-height:1.6;margin:6px 0 0}
+.project-system .commercial-strategy-row{padding:18px 0}
+.project-system .commercial-strategy-row:first-child{padding-top:0}
+.project-system .commercial-strategy-row h3{font-weight:600}
+.project-system .commercial-strategy-copy>p{font-size:15px;line-height:1.8}
+.project-system .commercial-strategy-copy>.commercial-event-line{font-size:12px;color:var(--text-secondary);margin-top:10px}
+.project-system .clinical-domains h3{font-size:18px;font-weight:600}
+.project-system .clinical-domains p{font-size:15px;line-height:1.8}
+.project-system .clinical-knowledge-intro{font-size:14px;margin-bottom:24px}
+.project-related{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(--brand)}
+.project-navigation{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px;margin-top:0}
+.project-navigation .button{font-size:14px}
+.project-lightbox{width:max-content;max-width:94vw;max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--paper);color:var(--ink)}
+.project-lightbox::backdrop{background:rgba(25,30,25,.8)}
+.project-lightbox img{display:block;max-width:86vw;max-height:70vh;width:auto;height:auto;object-fit:contain;margin:16px auto}
+.project-lightbox>p{font-size:14px;line-height:1.8;max-width:850px}
+@media(min-width:601px) and (max-width:1000px){.project-deliverable-gallery,.project-deliverable-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:809px){.project-system{--project-section-gap:28px;--project-body-width:100%;padding-bottom:48px}.project-system .project-header h1{font-size:29px;line-height:1.45;margin-bottom:20px}.project-system .project-header{padding-bottom:28px}.project-system .project-lead{font-size:17px}.project-header-meta{gap:12px 22px;margin-bottom:20px}.project-header-meta>div{gap:8px}.project-header-meta dd{font-size:13px}.project-system .detail-section>h2.detail-editorial-heading{font-size:23px;margin-bottom:20px}.project-system .detail-section>p{font-size:15px}.project-overview-facts{grid-template-columns:1fr;gap:18px;margin-top:20px}.project-highlights{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.project-highlight-value{font-size:29px}.project-highlight-value.is-long{font-size:23px}.project-highlight-label{font-size:13px;margin-top:8px}.project-section-nav{gap:10px 18px;padding:18px 0 22px}.project-system .detail-section>h3{font-size:17px}.project-system .project-figure{margin-top:24px}}
+@media(max-width:600px){.project-deliverable-gallery,.project-deliverable-index{grid-template-columns:1fr}.project-navigation{flex-direction:column;align-items:stretch}.project-highlights>li:last-child:nth-child(odd){grid-column:1/-1}.project-system .commercial-strategy-row h3{font-size:15px}.project-system .commercial-strategy-copy>p{font-size:14px}.project-lightbox{padding:14px}}

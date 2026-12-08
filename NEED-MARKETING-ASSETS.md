@@ -20,3 +20,7 @@
 - 공개 권한, 인물 사진 사용 동의, 환자정보·내부정보 노출 여부를 확인한 자료만 연결합니다. 자료 속 브라우저 탭·계정·알림 등 불필요한 주변 정보도 제거합니다.
 - JPG·PNG도 사용할 수 있습니다. 확장자를 바꾸면 `file`, `src`도 실제 경로로 맞춥니다.
 - 문구는 KR 데이터로 분리되어 있고 상세 렌더러는 레이블과 콘텐츠를 전달받으므로 EN 콘텐츠를 별도로 추가할 수 있습니다.
+
+## Connected source photos (2026-12-08)
+
+Five supplied source files are now used in the detail gallery: `product-brochure.png`, `research-poster.png`, `congress-session.jpg`, `congress-team.jpg`, `team-activities.jpg` in `assets/need-marketing/`. The original uploaded files were not modified. The patient-video browser capture remains excluded. Items without images use a compact text index in the shared detail system.

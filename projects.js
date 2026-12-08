@@ -269,29 +269,32 @@ const commercialProject = {
     {
       "key": "hcp-brochure",
       "title": "의료진 대상 제품 브로슈어",
-      "description": "의료진의 요구에 맞춰 제품의 핵심 가치와 활용 방식을 전달한 자료.",
+      "description": "제품 소개 브로슈어 사진입니다.",
       "type": "제품 마케팅",
-      "src": null,
+      "src": "assets/need-marketing/product-brochure.png",
       "file": "assets/need-marketing/hcp-brochure.webp",
-      "reconstructed": false
+      "reconstructed": false,
+      "alt": "NEED 제품 소개 브로슈어 사진"
     },
     {
       "key": "medical-congress",
       "title": "학술대회 현장 사진",
-      "description": "학회 부스 운영, 서비스 소개와 현장 활동 기록.",
+      "description": "Best of WCLC 2023 학술 세션 현장 기록입니다.",
       "type": "현장 사진",
-      "src": null,
+      "src": "assets/need-marketing/congress-session.jpg",
       "file": "assets/need-marketing/medical-congress.webp",
-      "reconstructed": false
+      "reconstructed": false,
+      "alt": "Best of WCLC 2023 학술 세션 현장"
     },
     {
       "key": "congress-exhibition",
       "title": "학회 전시 자료",
-      "description": "학술대회에서 활용한 브로슈어·포스터 등 전시 콘텐츠.",
+      "description": "학회 연구 소개 자료 사진입니다.",
       "type": "학술·전시",
-      "src": null,
+      "src": "assets/need-marketing/research-poster.png",
       "file": "assets/need-marketing/congress-exhibition.webp",
-      "reconstructed": false
+      "reconstructed": false,
+      "alt": "NEED와 SNUH 명칭이 표기된 의무기록 요약 연구 소개 자료 사진"
     },
     {
       "key": "sales-enablement",
@@ -311,6 +314,26 @@ const commercialProject = {
       "file": "assets/need-marketing/patient-communications.webp",
       "reconstructed": false,
       "serviceReferral": false
+    },
+    {
+      "key": "congress-team",
+      "title": "학회 현장 활동 기록",
+      "englishTitle": "Congress Fieldwork",
+      "type": "현장 사진",
+      "src": "assets/need-marketing/congress-team.jpg",
+      "alt": "Best of WCLC 2023 행사장에서 NEED 브로슈어와 함께 촬영한 단체 사진",
+      "description": "행사장에서 제품 브로슈어와 함께 남긴 활동 기록입니다.",
+      "reconstructed": false
+    },
+    {
+      "key": "team-activities",
+      "title": "팀 활동 기록",
+      "englishTitle": "Team Activities",
+      "type": "팀 활동",
+      "src": "assets/need-marketing/team-activities.jpg",
+      "alt": "팀 구성원이 함께 촬영한 현장 단체 사진",
+      "description": "팀 구성원과 함께 남긴 활동 기록입니다.",
+      "reconstructed": false
     }
   ],
   "labels": {
