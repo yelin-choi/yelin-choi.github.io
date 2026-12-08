@@ -1,5 +1,5 @@
 const grid = document.querySelector('#project-grid');
-const categories = ['전체', 'AI 제품 기획', '운영 전략', '영업·마케팅', 'R&D 관리', '임상 검증'];
+const categories = ['전체', 'AI 제품 기획', '운영 전략', '영업·마케팅'];
 function card(project, index) {
   const [category, period, title, description, result] = project;
   const article = document.createElement('article');
@@ -7,14 +7,7 @@ function card(project, index) {
   article.dataset.category = category;
   const visual = document.createElement('div');
   visual.className = 'project-visual';
-  const detailData = projectDetails[index + 1];
-  const visualTitle = document.createElement('span');
-  visualTitle.textContent = category;
-  const visualMetric = document.createElement('strong');
-  visualMetric.textContent = detailData ? detailData.summary[0] : ['','','등록률 +20%p','의료기관 B2B','제품 검증 · IRB','르완다 현장 검증'][index];
-  const visualCaption = document.createElement('small');
-  visualCaption.textContent = detailData ? detailData.summary[1] : '담당 업무와 주요 기여';
-  visual.append(visualTitle, visualMetric, visualCaption);
+  visual.innerHTML = '<span>실제 산출물 업로드</span><small>공개 가능한 자료만 사용합니다.</small>';
   article.append(visual);
   for (const [className, text, tag] of [['category', category, 'p'], ['period', period, 'p'], ['', title, 'h3'], ['description', description, 'p'], ['result', result, 'p']]) {
     const el = document.createElement(tag); el.className = className; el.textContent = text; article.append(el);
@@ -85,10 +78,37 @@ if (detail) {
   } else { const h = document.createElement('h1'); h.textContent = '프로젝트를 찾을 수 없습니다.'; detail.append(h); }
 }
 const copy = document.querySelector('#copy-email');
-if (copy) copy.addEventListener('click', async () => {
-  const status = document.querySelector('#copy-status');
-  try { await navigator.clipboard.writeText('ajh02060@gmail.com'); status.textContent = '이메일을 복사했습니다.'; }
-  catch { status.textContent = '복사하지 못했습니다. 위 이메일 주소를 선택해 복사해 주세요.'; }
-});
+const primaryCopy = document.querySelector('.contact-card-copy-trigger, .contact .button.primary');
+if (copy || primaryCopy) {
+  let toastTimer;
+  const copyAddress = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const status = document.querySelector('#copy-status');
+    const address = document.querySelector('.contact-email-text')?.textContent.trim() || document.querySelector('.email')?.textContent.trim();
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(address);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = address;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.append(input);
+        input.select();
+        const success = document.execCommand('copy');
+        input.remove();
+        if (!success) throw new Error('Copy unavailable');
+      }
+      status.textContent = '이메일 주소를 복사했습니다.';
+    } catch {
+      status.textContent = '복사하지 못했습니다. 이메일 주소를 직접 선택해 주세요.';
+    }
+    clearTimeout(toastTimer);
+    status.classList.add('is-visible');
+    toastTimer = setTimeout(() => status.classList.remove('is-visible'), 2400);
+  };
+  [copy, primaryCopy].filter(Boolean).forEach(button => button.addEventListener('click', copyAddress));
+}
 const currentPage = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.site-header nav a').forEach(a => { if (a.getAttribute('href') === currentPage) a.setAttribute('aria-current','page'); });
