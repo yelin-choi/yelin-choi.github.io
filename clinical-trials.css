@@ -1,0 +1,60 @@
+/* Scoped to Clinical Trials; shared data and other sections are unchanged. */
+#clinical-portfolio .clinical-trial-count{display:inline-block;margin-left:12px;font-size:14px;font-weight:400;color:var(--text-secondary);vertical-align:middle}
+#clinical-portfolio .clinical-studies{font-size:.9375rem;line-height:1.65}
+#clinical-portfolio .clinical-studies th,#clinical-portfolio .clinical-studies td{padding:18px 10px;vertical-align:top;overflow-wrap:break-word}
+#clinical-portfolio .clinical-studies thead th{font-size:.8125rem;white-space:normal;font-weight:600}
+#clinical-portfolio .clinical-studies thead th:nth-child(1){width:14%}
+#clinical-portfolio .clinical-studies thead th:nth-child(2){width:11%}
+#clinical-portfolio .clinical-studies thead th:nth-child(3){width:25%}
+#clinical-portfolio .clinical-studies thead th:nth-child(4){width:22%}
+#clinical-portfolio .clinical-studies thead th:nth-child(5){width:15%}
+#clinical-portfolio .clinical-studies thead th:nth-child(6){width:13%}
+#clinical-portfolio .clinical-study-row{cursor:pointer;transition:background-color 180ms;position:relative}
+#clinical-portfolio .clinical-study-row:hover,#clinical-portfolio .clinical-study-row:focus-within{background:var(--muted)}
+#clinical-portfolio .clinical-study-toggle{font-weight:600;overflow-wrap:break-word}
+#clinical-portfolio .clinical-study-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:5px;border-radius:2px}
+#clinical-portfolio .clinical-phase{font-weight:500}
+#clinical-portfolio .clinical-study-type{font-size:.8125rem;color:var(--text-secondary);margin-top:4px}
+#clinical-portfolio .clinical-population>div+div{margin-top:4px}
+#clinical-portfolio .clinical-markers{color:var(--brand);font-weight:500}
+#clinical-portfolio .clinical-study-row>td:last-child{position:relative;padding-right:20px;font-size:.8125rem;overflow-wrap:normal}
+#clinical-portfolio .clinical-chevron{position:absolute;right:6px;top:18px;color:var(--brand);font-size:18px;line-height:1;transition:transform 180ms}
+#clinical-portfolio .is-expanded .clinical-chevron{transform:rotate(180deg)}
+#clinical-portfolio .clinical-study-expanded[hidden]{display:none}
+#clinical-portfolio .clinical-study-expanded>td{padding:0}
+#clinical-portfolio .clinical-study-panel{padding:20px;background:var(--muted)}
+#clinical-portfolio .clinical-trial-glossary{font-size:.75rem;color:var(--text-secondary);line-height:1.7;margin-top:16px}
+@media(max-width:809px){
+ #clinical-portfolio .clinical-studies .clinical-study-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 28px 18px 0;margin:0}
+ #clinical-portfolio .clinical-studies .clinical-study-row>th,#clinical-portfolio .clinical-studies .clinical-study-row>td{padding:0;margin:0;width:auto;border:0}
+ #clinical-portfolio .clinical-study-row>th{grid-column:1/-1}
+ #clinical-portfolio .clinical-studies .clinical-study-row>td:nth-child(3),#clinical-portfolio .clinical-studies .clinical-study-row>td:nth-child(4),#clinical-portfolio .clinical-studies .clinical-study-row>td:nth-child(6){display:none}
+ #clinical-portfolio .clinical-study-row>td:before{display:none}
+ #clinical-portfolio .clinical-type-cell{display:flex!important;gap:8px;align-items:baseline;flex-wrap:wrap}
+ #clinical-portfolio .clinical-study-type{margin:0}
+ #clinical-portfolio .clinical-markers{grid-column:1/-1}
+ #clinical-portfolio .clinical-study-row:after{content:'⌄';position:absolute;right:4px;top:18px;color:var(--brand);font-size:18px}
+ #clinical-portfolio .clinical-study-row.is-expanded:after{transform:rotate(180deg)}
+ #clinical-portfolio .clinical-study-expanded{margin:0;display:block}
+}
+@media(prefers-reduced-motion:reduce){#clinical-portfolio .clinical-study-row,#clinical-portfolio .clinical-chevron{transition:none}}
+/* Compact comparison view; names, stage/type, and sponsors stay on one line. */
+#clinical-portfolio .clinical-studies{font-size:13px;line-height:1.55}
+#clinical-portfolio .clinical-studies th,#clinical-portfolio .clinical-studies td{padding:15px 10px;height:auto;min-height:0}
+#clinical-portfolio .clinical-studies thead th{font-size:13px;font-weight:600;white-space:nowrap}
+#clinical-portfolio .clinical-study-toggle{font-size:14px;white-space:nowrap}
+#clinical-portfolio .clinical-phase{font-size:13px;font-weight:400;white-space:nowrap}
+#clinical-portfolio .clinical-markers{font-size:13px;font-weight:500}
+#clinical-portfolio .clinical-study-row>td:last-child{font-size:13px;white-space:nowrap;padding-right:26px}
+#clinical-portfolio .clinical-studies thead th:nth-child(1){width:18.5%}
+#clinical-portfolio .clinical-studies thead th:nth-child(2){width:14%}
+#clinical-portfolio .clinical-studies thead th:nth-child(3){width:19%}
+#clinical-portfolio .clinical-studies thead th:nth-child(4){width:19%}
+#clinical-portfolio .clinical-studies thead th:nth-child(5){width:14.5%}
+#clinical-portfolio .clinical-studies thead th:nth-child(6){width:15%}
+#clinical-portfolio .clinical-chevron{top:15px}
+@media(max-width:809px){
+ #clinical-portfolio .clinical-studies .clinical-study-row>th,#clinical-portfolio .clinical-studies .clinical-study-row>td{padding:0}
+ #clinical-portfolio .clinical-study-expanded>td{padding:0}
+ #clinical-portfolio .clinical-study-toggle{white-space:normal}
+}

@@ -1,5 +1,5 @@
 /* Career Journey: short independent markers and aligned content rows. */
-.career-journey-timeline .career-timeline{background:#f3f3ed;border-radius:0.875rem;padding:1.5rem 1.25rem;gap:1.625rem;align-items:stretch}
+.career-journey-timeline .career-timeline{background:var(--muted);border-radius:0.875rem;padding:1.5rem 1.25rem;gap:1.625rem;align-items:stretch}
 .career-journey-timeline .career-stage{display:grid;grid-template-rows:3.875rem auto 1fr auto auto;align-content:start}
 .career-journey-timeline .career-stage:before,.career-journey-timeline .career-stage:last-child:before{top:2.375rem;left:22%;right:20%;height:1px;width:auto}
 .career-journey-timeline .career-stage:after{top:2.1875rem;left:22%;width:0.4375rem;height:0.4375rem}

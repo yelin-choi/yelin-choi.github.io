@@ -2,3 +2,14 @@
 #clinical-knowledge .clinical-domains article>h3{margin:0 0 .75rem}
 #clinical-knowledge .clinical-domains .clinical-domain-description{margin:0 0 .75rem}
 #clinical-knowledge .clinical-domains .clinical-domain-keywords{margin:0;font-size:.8125rem;line-height:1.8;color:var(--text-secondary);padding:0;border:0;background:transparent;overflow-wrap:anywhere}
+/* Matched, unboxed knowledge and responsibility groups for the clinical case. */
+#clinical-responsibilities .clinical-responsibility-grid,
+#clinical-knowledge .clinical-domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;row-gap:30px}
+#clinical-responsibilities .clinical-responsibility-grid article,
+#clinical-knowledge .clinical-domains article{border:0;padding:0;background:transparent;box-shadow:none}
+#clinical-responsibilities .clinical-responsibility-grid h3,
+#clinical-knowledge .clinical-domains h3{font-size:1.125rem;font-weight:600;line-height:1.5;margin:0 0 10px}
+#clinical-responsibilities .clinical-responsibility-grid p{font-size:.9375rem;line-height:1.8;margin:0}
+.project-system #clinical-responsibilities>h2.detail-editorial-heading,
+.project-system #clinical-knowledge>h2.detail-editorial-heading{margin-bottom:28px}
+@media(max-width:809px){#clinical-responsibilities .clinical-responsibility-grid,#clinical-knowledge .clinical-domains{grid-template-columns:1fr}}

@@ -1,9 +1,9 @@
 /* Shared brand tokens; artwork is isolated in project-thumbnails.css. */
-:root{--paper:#f8f7f4;--ink:#202923;--brand:#214e3a;--sage:#829b82;--text-secondary:#59665d;--line:#d7dfd7;--muted:#e1ebe3;--surface-sand:#eee7dd;--surface-research:#e3eaed}
+
 .hero-introduction .hero-copy h1{font-size:clamp(2.125rem,calc(4.7vw - 2px),3.375rem);line-height:1.25;letter-spacing:-.05em;font-weight:700}
 .featured>h2{font-size:2rem;line-height:1.4}.work-project-card .work-card-title{font-size:1.3125rem;line-height:1.45}.work-project-card .work-card-meta{color:var(--text-secondary)}
-.button.primary:hover{background:#183d2d;border-color:#183d2d}
-.how-i-work{border:0!important;background:#f3f3ed;border-radius:1rem;padding:1.75rem 1.5rem 2rem!important;margin-top:3rem!important}
+.button.primary:hover{background:var(--brand);border-color:var(--brand)}
+.how-i-work{border:0!important;background:var(--muted);border-radius:1rem;padding:1.75rem 1.5rem 2rem!important;margin-top:3rem!important}
 .how-i-work>h2.editorial-section-heading{font-size:1.75rem;margin-bottom:3rem}.how-i-work-grid{column-gap:1.875rem;row-gap:3rem}.how-i-work-item{padding-top:1.625rem}.how-i-work-number{display:block;color:var(--brand);font-size:1.25rem;font-weight:600;margin:0 0 1rem}.how-i-work .how-i-work-item h3{font-size:1.375rem;margin-bottom:0.875rem}.how-i-work-item p{font-size:1rem}.how-i-work .how-i-work-evidence{font-size:0.875rem;color:var(--text-secondary)}
 @media(max-width:809px){.hero-introduction .hero-copy h1{font-size:2.125rem}.featured>h2{font-size:1.625rem}.how-i-work{padding:1.5rem 1.25rem 1.75rem!important}.how-i-work>h2.editorial-section-heading{font-size:1.5625rem;margin-bottom:2rem}.how-i-work-grid{row-gap:2rem}.how-i-work .how-i-work-item h3{font-size:1.375rem}.how-i-work-item p{font-size:0.9375rem}.how-i-work .how-i-work-evidence{font-size:0.8125rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -20,3 +20,8 @@
 .site-header nav{gap:32px;font-size:15px}
 .site-header nav a{font-weight:500}
 .site-header nav a[aria-current="page"]{font-weight:600;color:var(--brand)}
+/* Neutral text hierarchy; accent colors remain component-specific. */
+body{color:var(--body)}
+h1,h2,h3,h4,h5,h6{color:var(--ink)}
+.site-header .brand{color:var(--ink)}
+.hero-domains{color:var(--brand)}

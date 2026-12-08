@@ -16,43 +16,63 @@ function safeProjectLink(url) {
 
 function renderProjectClinicalTrials(parent) {
   const content = clinicalResearch, el = projectNode, list = projectList, safeLink = safeProjectLink;
-  const table = el('table', 'clinical-studies'); table.append(el('caption','',content.labels.tableCaption+' 프로젝트 목록의 8 Studies·바이오마커 그래픽은 연구 경험을 요약한 개념 그래픽입니다.'));
+  const table = el('table', 'clinical-studies');table.setAttribute('aria-label',content.labels.portfolio);
+  const count=el('span','clinical-trial-count',String(content.studies.length));
+  parent.querySelector('.detail-section-title').append(count);
   const showReferences = content.studies.some(study => study.referenceUrl && safeLink(study.referenceUrl));
-  const headers = content.labels.columns.slice(0,showReferences ? 7 : 6); const thead = el('thead'); const hr = el('tr'); headers.forEach(label => { const th = el('th','',label); th.scope = 'col'; hr.append(th); }); thead.append(hr); table.append(thead);
+  const headers = content.labels.columns.slice(0,showReferences ? 7 : 6); headers[1]='단계 / 유형';headers[3]='연구 대상 치료제'; const thead = el('thead'); const hr = el('tr'); headers.forEach(label => { const th = el('th','',label); th.scope = 'col'; hr.append(th); }); thead.append(hr); table.append(thead);
   const tbody = el('tbody');
   content.studies.forEach((study,index) => {
     const row = el('tr', 'clinical-study-row'); const name = el('th');name.scope='row';
     const toggle = el('button', 'clinical-study-toggle', study.studyName); toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','study-detail-'+index);
-    const toggleText = el('span', '',content.labels.expand+' +'); toggle.append(toggleText);name.append(toggle);row.append(name);
-    const typePhase = study.studyName === 'KISQALI PMS' ? '국내 시판 후 조사 (PMS)' : [study.phase,study.studyType].filter(Boolean).join(' · ');
-    const markerText = [study.biomarkers.join(', '),study.diagnosticTechnology,study.molecularSubtype].filter(Boolean).join(' · ');
-    [typePhase, study.patientPopulation, study.investigationalTreatment, markerText, study.sponsor].forEach((value,i) => { const td=el('td','',value);td.dataset.label=headers[i+1];if(!value)td.classList.add('clinical-empty-cell');row.append(td); });
+    name.append(toggle);row.append(name);
+    const abbreviation=study.studyType.match(/\(([^)]+)\)/)?.[1]||study.studyType;
+    const typeCell=el('td','clinical-type-cell');typeCell.dataset.label=headers[1];
+    typeCell.append(el('span','clinical-phase',[study.phase,study.studyName==='KISQALI PMS'?'국내 PMS':abbreviation].filter(Boolean).join(' · ')));row.append(typeCell);
+    const populationLines=[
+      ['ER+/HER2− 진행성 유방암','진행성 질환에 대한 전신치료 경험 없음'],
+      ['HR+/HER2− 전이성 유방암 · ESR1 변이','1차 내분비치료·CDK4/6 억제제 병용 중 질병 진행 없이 변이 검출'],
+      ['Stage I–III 삼중음성 유방암','선행 전신치료 후 수술 시 유방 또는 액와 림프절에 잔존 침윤암 확인'],
+      ['HER2 양성 유방암 뇌전이','HER2 표적치료 이후 진행'],
+      ['조기 유방암 · HER2-enriched','PAM50으로 분자 아형 확인'],
+      ['유방암','국소 재발 고위험'],
+      ['HR+ 전이성 유방암 · 고 TMB','Whole Exome Sequencing으로 확인'],
+      []
+    ][index];
+    const population=el('td','clinical-population');population.dataset.label=headers[2];
+    populationLines.forEach(text=>population.append(el('div','',text)));if(!populationLines.length)population.classList.add('clinical-empty-cell');row.append(population);
+    const markerText=[...study.biomarkers,study.diagnosticTechnology,study.molecularSubtype].filter(Boolean).join(' · ');
+    [study.investigationalTreatment,markerText,study.sponsor].forEach((value,i)=>{const td=el('td',i===1?'clinical-markers':'',value);td.dataset.label=headers[i+3];if(!value)td.classList.add('clinical-empty-cell');row.append(td);});
+    const chevron=el('span','clinical-chevron','⌄');chevron.setAttribute('aria-hidden','true');row.lastElementChild.append(chevron);
     if(showReferences) { const td=el('td');td.dataset.label=headers[6]; if(study.referenceUrl && safeLink(study.referenceUrl)){const a=el('a','',content.labels.reference);a.href=study.referenceUrl;a.target='_blank';a.rel='noopener noreferrer';td.append(a);}else td.classList.add('clinical-empty-cell');row.append(td); }
     const expanded=el('tr','clinical-study-expanded');expanded.id='study-detail-'+index;expanded.hidden=true;
     const cell=el('td');cell.colSpan=headers.length; const panel=el('div','clinical-study-panel');const dl=el('dl','clinical-study-facts');
-    const values=[['fullTitle',study.fullStudyTitle],['objective',study.studyObjective],['treatment',study.investigationalTreatment],['comparator',study.comparator],['modality',study.therapeuticModality.join(' · ')],['biomarkers',study.biomarkers.join(' · ')],['targets',study.therapeuticTargets.join(' · ')],['technology',study.diagnosticTechnology],['subtype',study.molecularSubtype],['scope',study.studyScope],['group',study.researchGroup]];
-    values.forEach(([key,value])=> {if(!value)return;const group=el('div');group.append(el('dt','',content.labels[key]),el('dd','',value));dl.append(group);});panel.append(dl);
+    const values=[['fullTitle',study.fullStudyTitle],['typePhase',[study.phase,study.studyType].filter(Boolean).join(' · ')],['population',study.patientPopulation],['sponsor',study.sponsor],['objective',study.studyObjective],['treatment',study.investigationalTreatment],['comparator',study.comparator],['modality',study.therapeuticModality.join(' · ')],['biomarkers',study.biomarkers.join(' · ')],['targets',study.therapeuticTargets.join(' · ')],['technology',study.diagnosticTechnology],['subtype',study.molecularSubtype],['scope',study.studyScope],['group',study.researchGroup]];
+    values.forEach(([key,value])=> {if(!value)return;const group=el('div');group.append(el('dt','',content.labels[key]||({typePhase:headers[1],population:headers[2],sponsor:headers[5]})[key]),el('dd','',value));dl.append(group);});panel.append(dl);
     if(content.notes[study.studyName])panel.append(el('p','clinical-study-note',content.notes[study.studyName]));
     const publications=study.publications.filter(item=>item.title && safeLink(item.url));
     if(publications.length){panel.append(el('h3','',content.labels.publications));const ul=el('ul');publications.forEach(item=>{const li=el('li');const a=el('a','',item.title);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li);});panel.append(ul);}
-    cell.append(panel);expanded.append(cell);toggle.addEventListener('click',()=>{expanded.hidden=!expanded.hidden;toggle.setAttribute('aria-expanded',String(!expanded.hidden));toggleText.textContent=expanded.hidden?content.labels.expand+' +':content.labels.collapse+' −';});tbody.append(row,expanded);
+    cell.append(panel);expanded.append(cell);
+    const toggleStudy=()=>{expanded.hidden=!expanded.hidden;toggle.setAttribute('aria-expanded',String(!expanded.hidden));row.classList.toggle('is-expanded',!expanded.hidden);};
+    toggle.addEventListener('click',toggleStudy);
+    row.addEventListener('click',event=>{if(!event.target.closest('button,a'))toggleStudy();});
+    tbody.append(row,expanded);
   });
   table.append(tbody);parent.append(table);
+  parent.append(el('p','clinical-trial-glossary','SIT: Sponsor-Initiated Trial · IIT: Investigator-Initiated Trial · PMS: Post-Marketing Surveillance · RCT: Randomized Controlled Trial'));
 }
 
 function renderProjectClinicalDuties(parent) {
-  const content = clinicalResearch, el = projectNode, list = projectList, safeLink = safeProjectLink;
-  const duties=el('table','clinical-duties');duties.setAttribute('aria-labelledby','clinical-duties-heading');parent.querySelector('h2').id='clinical-duties-heading';
-  const dutiesBody=el('tbody');
-  content.responsibilities.forEach(([english,korean,summary])=>{
-    const row=el('tr');const name=el('th');name.scope='row';name.append(el('span','clinical-duty-name',english),el('span','clinical-duty-translation',korean));
-    row.append(name,el('td','',summary));dutiesBody.append(row);
-  });duties.append(dutiesBody);parent.append(duties);
+  const el = projectNode;
+  const duties=el('div','clinical-responsibility-grid');
+  clinicalResearch.responsibilities.forEach(([english,korean,summary])=>{
+    const article=el('article');article.append(el('h3','',english),el('p','',summary));duties.append(article);
+  });parent.append(duties);
 }
 
 function renderProjectClinicalKnowledge(parent) {
   const content = clinicalResearch, el = projectNode, list = projectList, safeLink = safeProjectLink;
-  const knowledge=parent;knowledge.append(el('p','clinical-knowledge-intro',content.knowledgeIntro));const domains=el('div','clinical-domains');content.knowledge.forEach(([title,tags,description])=>{const article=el('article');article.append(el('h3','',title),el('p','clinical-domain-description',description),el('p','clinical-domain-keywords',tags.join(' · ')));domains.append(article);});knowledge.append(domains);
+  const domains=el('div','clinical-domains');content.knowledge.forEach(([title,tags,description])=>{const article=el('article');article.append(el('h3','',title),el('p','clinical-domain-description',description),el('p','clinical-domain-keywords',tags.join(' · ')));domains.append(article);});parent.append(domains);
 }
 
 function createProjectLightbox(root) {
@@ -124,13 +144,12 @@ function renderPatientImplementation(parent, data, lightbox) {
     if (item.caption) wrap.append(el('figcaption', '', item.caption));
     host.append(wrap);
   };
-  parent.append(el('h3', 'patient-implementation-headline', 'PDF로 시작해, 인앱 프로토타입으로 확장했습니다.'));
   (data.paragraphs || []).forEach(text => parent.append(el('p', 'patient-implementation-summary', text)));
   const evolution = el('div', 'patient-phase'); evolution.append(el('h3', '', 'Product Evolution'));
   const cards = el('div', 'patient-evolution-grid');
   [
-    {step:'STEP 01', title:'PDF MVP', text:'약 500명에게 맞춤형 PDF 요약본 제공', src:'assets/patient-summary-pdf.png', caption:'기존 포트폴리오에 수록된 PDF 요약본 1.0입니다.'},
-    {step:'STEP 02', title:'In-app Prototype', text:'사용자 피드백을 반영한 인앱 확장', src:'assets/patient-summary/prototype-home.png', caption:'NEED에서 제작한 실제 홈 프로토타입입니다. 기존 화면 자료에서 발췌했습니다.'}
+    {step:'STEP 01', title:'PDF MVP', text:'약 500명에게 맞춤형 PDF 요약본 제공', src:'assets/patient-summary-pdf.png', caption:'검사 결과와 치료 이력을 설명하는 환자용 PDF 요약본입니다.'},
+    {step:'STEP 02', title:'In-app Prototype', text:'치료 기록 탐색을 위한 인앱 프로토타입', src:'assets/patient-summary/prototype-home.png', caption:'NEED에서 제작한 실제 홈 프로토타입입니다.'}
   ].forEach(item => {
     const card = el('article', 'patient-evolution-card');
     card.append(el('p', 'patient-step', item.step), el('h4', '', item.title), el('p', 'patient-step-value', item.text));
@@ -168,6 +187,42 @@ function renderProjectCommercialStrategy(parent, items) {
   parent.append(rows);
 }
 
+function renderIntegratedMarketing(parent, data, lightbox) {
+  const el=projectNode;
+  parent.classList.add('marketing-integrated');
+  const rgb=getComputedStyle(document.documentElement).getPropertyValue('--brand').trim().match(/[a-f\d]{2}/gi).map(value=>parseInt(value,16)/255);
+  const source=[1,36/255,75/255],delta=source[0]-source[1];
+  const shifts=rgb.map((value,index)=>(value-source[index])/delta);
+  const filter=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  filter.setAttribute('width','0');filter.setAttribute('height','0');filter.setAttribute('aria-hidden','true');filter.style.position='absolute';
+  filter.innerHTML='<defs><filter id="marketing-strategy-teal" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+[1+shifts[0],-shifts[0],0,0,0,shifts[1],1-shifts[1],0,0,0,shifts[2],-shifts[2],1,0,0,0,0,0,1,0].join(' ')+'"/></filter></defs>';
+  parent.append(filter);
+  const assets=new Map(data.deliverables.map(item=>[item.key,item]));
+  const groups=[['hcp-segmentation'],['hcp-brochure','hcp-demo'],[],['medical-congress','congress-exhibition','congress-team'],['sales-enablement']];
+  const captions={'hcp-segmentation':'의료진 타깃 선정 및 단계별 접근 전략 (Reconstructed Sample)','hcp-brochure':'의료진 대상 제품 브로슈어','hcp-demo':'의료진 대상 웹 서비스 소개 영상','medical-congress':'Best of WCLC 2023 학술 세션 운영','congress-exhibition':'학회 전시 자료','congress-team':'학회 현장 활동','sales-enablement':'제품·세일즈 교육 자료'};
+  const titles={'hcp-segmentation':'HCP Segmentation & Engagement Strategy','hcp-brochure':'HCP Product Brochure','medical-congress':'Congress Activities','congress-exhibition':'Exhibition Materials','congress-team':'Congress Fieldwork','sales-enablement':'Sales Training Materials'};
+  [0,1,3,2,4].forEach((index,position)=>{
+    const item=data.items[index];
+    const group=el('article','marketing-work-area'+(index===1?' marketing-product-row':''));
+    const copy=el('div','marketing-work-copy');
+    const title=el('h3','marketing-work-heading');
+    title.append(el('span','marketing-work-number',String(position+1).padStart(2,'0')),el('span','',item.title));
+    copy.append(title,el('p','',item.summary));
+    if(item.events)copy.append(el('p','commercial-event-line',item.events.join(' · ')));
+    group.append(copy);
+    const connected=groups[index].map(key=>assets.get(key)).filter(asset=>asset?.src && (asset.publicationStatus!=='needs-confirmation'||new URLSearchParams(location.search).has('preview')));
+    if(connected.length){
+      const media=el('div',index===3?'marketing-event-gallery':index===1?'marketing-product-gallery':'marketing-work-media');
+      connected.forEach(asset=>{
+        renderProjectFigure(media,{...asset,title:titles[asset.key]||asset.title,caption:captions[asset.key],description:captions[asset.key],reconstructed:false,wide:false},lightbox,true);
+        const caption=media.lastElementChild.querySelector('figcaption');caption.replaceChildren(el('p','',captions[asset.key]));
+      });
+      group.append(media);
+    }
+    parent.append(group);
+  });
+}
+
 function renderProjectDeliverables(parent, items, lightbox) {
   const titles = {
     'hcp-segmentation':'HCP Engagement Strategy', 'hcp-brochure':'HCP Product Brochure',
@@ -195,13 +250,7 @@ function renderProjectDeliverables(parent, items, lightbox) {
 function renderPortfolioProject(root, page) {
   const el = projectNode;
   root.classList.add('project-system');
-  if (page.id === 3) {
-    root.classList.add('operations-case');
-    const palette=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    palette.setAttribute('aria-hidden','true');palette.setAttribute('width','0');palette.setAttribute('height','0');palette.style.position='absolute';
-    palette.innerHTML='<defs><filter id="operations-brand-colors" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".87 0 0 0 .13 0 .694 0 0 .306 0 0 .77 0 .23 0 0 0 1 0"/></filter></defs>';
-    root.append(palette);
-  }
+  if (page.id === 3) root.classList.add('operations-case');
   if (page.type === 'clinical') root.classList.add('clinical-detail');
   if (page.type === 'commercial') root.classList.add('commercial-detail');
   document.title = page.header.title + ' | 최예린 · Yelin Choi';
@@ -217,7 +266,7 @@ function renderPortfolioProject(root, page) {
     {key:'overview',title:'Overview',kind:'overview'},
     {key:'highlights',title:'Key Highlights',kind:'highlights'},
     ...page.sections,
-    {key:'takeaways',title:'Key Takeaways',paragraphs:page.takeaways}
+    ...(page.takeaways?.length ? [{key:'takeaways',title:'Key Takeaways',paragraphs:page.takeaways}] : [])
   ];
   const sectionId = key => {
     if (page.id === 6) return 'clinical-' + ({highlights:'glance',trials:'portfolio'}[key] || key);
@@ -251,6 +300,7 @@ function renderPortfolioProject(root, page) {
     else if (data.kind === 'clinical-responsibilities') renderProjectClinicalDuties(section);
     else if (data.kind === 'clinical-knowledge') renderProjectClinicalKnowledge(section);
     else if (data.kind === 'patient-implementation') renderPatientImplementation(section,data,lightbox);
+    else if (data.kind === 'commercial-integrated') renderIntegratedMarketing(section,data,lightbox);
     else if (data.kind === 'commercial-strategy') renderProjectCommercialStrategy(section,data.items);
     else if (data.kind === 'commercial-deliverables') renderProjectDeliverables(section,data.items,lightbox);
     else {
@@ -259,7 +309,7 @@ function renderPortfolioProject(root, page) {
       (data.figures || []).filter(Boolean).forEach(item => renderProjectFigure(section,item,lightbox));
       if (data.feedback?.length) {
         const feedback = el('div','project-user-feedback');
-        feedback.append(el('p','feedback-eyebrow','User Feedback'),el('h3','feedback-heading','환자들이 경험한 변화'));
+        feedback.append(el('p','feedback-eyebrow','User Feedback'),el('h3','feedback-heading','사용자 피드백 요약'));
         const cards=el('div','feedback-grid');
         data.feedback.forEach((item,index) => {
           const card = el('article','feedback-card');
@@ -274,11 +324,13 @@ function renderPortfolioProject(root, page) {
         section.append(feedback);
       }
     }
-    content.append(section);
-    if (data.key === 'highlights' && sections.length >= 6) {
-      const nav = el('nav','project-section-nav'); nav.setAttribute('aria-label','프로젝트 목차');
-      sections.forEach((item,i) => { const a=el('a','',String(i+1).padStart(2,'0')+' '+item.title);a.href='#'+sectionId(item.key);nav.append(a); }); content.append(nav);
+    if(data.key==='outcomes'){
+      const surface=el('div','outcomes-surface');
+      [...section.children].filter(child=>child!==heading).forEach(child=>surface.append(child));
+      section.append(surface);
     }
+    content.append(section);
+
   });
   if (page.id === 1) enhanceTransferCase(root,header,lightbox);
   const nextId = page.id % projects.length + 1;
