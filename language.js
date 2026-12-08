@@ -22,7 +22,10 @@ Object.assign(portfolioEnglishUI,{
 });
 function portfolioRoute(href, english=portfolioEnglish) {
   const url=new URL(href,location.href);
-  if(url.origin!==location.origin||!url.pathname.endsWith('.html'))return href;
+  if(url.origin!==location.origin)return href;
+  // Directory URLs serve index.html on GitHub Pages, including the site root.
+  if(url.pathname.endsWith('/'))url.pathname+='index.html';
+  if(!url.pathname.endsWith('.html'))return href;
   const category=url.searchParams.get('category');
   if(category&&english!==portfolioEnglish){
     const translated=english?portfolioEnglishUI[category]:Object.keys(portfolioEnglishUI).find(key=>portfolioEnglishUI[key]===category);
