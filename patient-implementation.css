@@ -1,29 +1,12 @@
-/* Scoped to the patient summary Implementation & Validation section. */
-.project-system .detail-section.patient-implementation>h3.patient-implementation-headline{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.4;letter-spacing:-.04em;margin:0 0 1.25rem;max-width:45rem}
-.patient-implementation .patient-implementation-summary{max-width:51rem}
-.patient-implementation .patient-phase{margin-top:3.5rem}
-.patient-implementation .patient-phase>h3{margin:0 0 1rem}
-.patient-evolution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem}
-.patient-evolution-card{background:var(--muted);border-radius:1.25rem;padding:1.75rem;min-width:0}
-.patient-implementation .patient-step{font-size:.8rem;letter-spacing:.08em;color:var(--brand);margin:0 0 .6rem;font-weight:600}
-.patient-implementation .patient-evolution-card h4{font-size:1.5rem;margin:0 0 .65rem}
-.patient-implementation .patient-step-value{margin:0 0 1.5rem;font-weight:600;color:var(--brand)}
-.patient-artifact{margin:1.5rem 0 0;min-width:0}
-.patient-artifact-button{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;border-radius:.75rem;overflow:hidden}
-.patient-artifact-button:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
-.patient-artifact-button img{display:block;width:100%;height:auto}
-.patient-evolution-artifact .patient-artifact-button{height:23rem;background:var(--muted)}
-.patient-evolution-artifact .patient-artifact-button img{height:100%;object-fit:contain}
-.patient-expand{position:absolute;right:.75rem;top:.75rem;width:2.5rem;height:2.5rem;display:grid;place-items:center;border-radius:50%;background:var(--white);color:var(--brand);font-size:1.6rem;line-height:1}
-.patient-implementation .patient-artifact figcaption,.patient-implementation .patient-source-note{font-size:.85rem;color:var(--text-secondary);line-height:1.65;margin-top:.8rem}
-.patient-user-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:1.25rem 0;margin:1.5rem 0;gap:1.5rem}
-.patient-user-flow li{position:relative;display:flex;gap:.65rem;align-items:center;color:var(--brand)}
-.patient-user-flow li+li:before{content:'→';position:absolute;left:-1.3rem;color:var(--text-secondary)}
-.patient-user-flow span{font-size:.8rem}
-.patient-specifications{background:var(--muted);border-radius:1rem;padding:1.5rem;margin-top:1.5rem}
-.patient-specifications summary{cursor:pointer;color:var(--brand);font-weight:600}
-.patient-spec-label{margin-left:.4rem}
-.patient-spec-preview{display:block;width:100%;height:10rem;object-fit:cover;object-position:top;margin:1rem 0;border-radius:.5rem}
-.patient-spec-toggle{display:block;font-size:.85rem;margin-top:.75rem;font-weight:400}
-.patient-specifications[open] .patient-spec-preview{display:none}
-@media(max-width:650px){.patient-evolution-grid{grid-template-columns:1fr}.patient-evolution-card{padding:1.25rem}.patient-implementation .patient-phase{margin-top:2.5rem}.patient-user-flow{gap:1.2rem;font-size:.85rem}.patient-user-flow li{display:block}.patient-user-flow strong{display:block;margin-top:.3rem}.patient-specifications{padding:1rem}}
+/* Patient-summary structures; shared detail primitives handle typography/media. */
+.patient-evolution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.patient-evolution-card{background:var(--muted);border-radius:8px;padding:24px;min-width:0}
+.project-system .patient-step{font-size:13px;letter-spacing:.08em;color:var(--brand);margin:0 0 8px;font-weight:500}
+.project-system .patient-evolution-card h4{font-size:18px;margin:0 0 10px}
+.project-system .patient-step-value{margin:0;font-weight:600;color:var(--brand)}
+.patient-artifact-button{border-radius:8px;overflow:hidden}
+.patient-user-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:20px 0;margin:20px 0;gap:24px}
+.patient-user-flow li{position:relative;display:flex;gap:10px;align-items:center;color:var(--brand)}
+.patient-user-flow li+li:before{content:'→';position:absolute;left:-20px;color:var(--text-secondary)}
+.patient-user-flow span{font-size:13px}
+@media(max-width:809px){.patient-evolution-grid{grid-template-columns:1fr}.patient-user-flow{gap:20px;font-size:13px}.patient-user-flow li{display:block}.patient-user-flow strong{display:block;margin-top:5px}}

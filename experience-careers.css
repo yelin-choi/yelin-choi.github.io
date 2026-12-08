@@ -1,2 +1,21 @@
-/* Two-column metadata and readable, consistent responsibilities. */
-.published-careers{max-width:none;padding-left:0}.published-careers .reference-job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:2.25rem;padding:2rem 0;margin:0;border-bottom:1px solid var(--line)}.published-careers .reference-job:first-child{padding-top:0.5rem}.job-meta,.job-description{min-width:0}.published-careers .job-meta h2{font-size:1.125rem;line-height:1.5;margin-bottom:0.5rem}.published-careers .job-description>p{margin:0 0 1.25rem;line-height:1.75;font-weight:400}.published-careers .job-description ul{list-style:disc;padding-left:1.125rem;margin:0;line-height:1.75;font-weight:400}.published-careers .job-description li{margin:0 0 0.625rem;padding-left:2px}.published-careers .job-description li:last-child{margin-bottom:0}.published-careers .job-description li::marker{font-size:.7em}.published-careers .job-description li strong{font-weight:600}.published-careers .reference-project-link{margin-top:1.25rem}@media(max-width:809px){.published-careers .reference-job{grid-template-columns:1fr;gap:1rem;padding:1.75rem 0}.published-careers .job-description>p{margin-bottom:1.125rem}}
+/* Experience-only spacing; preserve the existing typography and columns. */
+.experience-page{--experience-section-gap:64px;--experience-heading-gap:32px;--experience-job-gap:44px}
+.experience-page>.experience-heading{margin:var(--experience-section-gap) 0 var(--experience-heading-gap);padding-top:var(--experience-heading-gap);border-top:1px solid var(--line);border-bottom:0}
+.published-careers{max-width:none;padding-left:0}
+.published-careers .career-list{display:grid;gap:var(--experience-job-gap);border:0;padding:0;margin:0}
+.published-careers .reference-job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:2.25rem;padding:0;margin:0;border:0}
+.job-meta,.job-description{min-width:0}
+.published-careers .job-meta h2{font-size:1.125rem;line-height:1.5;margin-bottom:.5rem}
+.published-careers .job-description>p{margin:0 0 16px;line-height:1.75;font-weight:400}
+.published-careers .job-description ul{list-style:disc;padding-left:1.125rem;margin:0;line-height:1.75;font-weight:400}
+.published-careers .job-description li{margin:0 0 8px;padding-left:2px}
+.published-careers .job-description li:last-child{margin-bottom:0}
+.published-careers .job-description li::marker{font-size:.7em}
+.published-careers .job-description li strong{font-weight:600}
+.published-careers .reference-project-link{margin-top:1.25rem}
+@media(max-width:809px){.published-careers .reference-job{grid-template-columns:1fr;gap:1rem}}
+/* Reusable company website link, with a permanent decorative external arrow. */
+.experience-page .external-link{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.experience-page .external-link-icon{font-size:12px;line-height:1;flex:none;text-decoration:none}
+.experience-page .external-link:hover{color:color-mix(in srgb,var(--brand) 80%,var(--ink))}
+.experience-page .external-link:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:2px}

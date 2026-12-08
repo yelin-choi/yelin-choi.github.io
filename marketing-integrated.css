@@ -1,28 +1,4 @@
-/* Editorial layout scoped to this project's integrated work section. */
-.project-system .marketing-integrated>h2.detail-editorial-heading{margin-bottom:28px}
-.marketing-integrated .marketing-work-area{padding:0;margin:0 0 40px;border:0;background:transparent;box-shadow:none}
-.marketing-integrated .marketing-work-area:last-child{margin-bottom:0}
-.marketing-integrated .marketing-work-copy>h3{font-size:1.25rem;font-weight:600;line-height:1.5;margin:0 0 8px}
-.marketing-integrated .marketing-work-heading{display:flex;align-items:baseline;gap:12px}
-.marketing-integrated .marketing-work-number{flex:none;color:var(--brand);font-size:14px;font-weight:500}
-.marketing-integrated .marketing-work-copy>p{font-size:1rem;font-weight:400;margin:0;line-height:1.7;color:var(--body)}
+/* Content-specific semantics; typography, spacing and media grids are shared. */
 .marketing-integrated .marketing-work-copy>.commercial-event-line{margin-top:8px;color:var(--text-secondary)}
-.marketing-integrated .marketing-product-row{display:block}
-.marketing-integrated .marketing-work-media,.marketing-integrated .marketing-product-gallery,.marketing-integrated .marketing-event-gallery{margin-top:16px;min-width:0}
-.marketing-integrated .marketing-product-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.marketing-integrated .marketing-event-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.marketing-integrated .project-gallery-figure{margin:0;min-width:0}
-.marketing-integrated .figure-viewport{border:0;background:transparent}
-.marketing-integrated .project-gallery-figure .project-image-button{width:100%;height:auto;min-height:0;aspect-ratio:auto;padding:0;background:transparent}
-.marketing-integrated .project-gallery-figure .project-image-button img{display:block;width:100%;height:auto;object-fit:contain;filter:none}
-.marketing-integrated .marketing-product-gallery .project-image-button{aspect-ratio:16/10}
-.marketing-integrated .marketing-event-gallery .project-image-button{aspect-ratio:4/3}
-.marketing-integrated .marketing-product-gallery .project-image-button img,.marketing-integrated .marketing-event-gallery .project-image-button img{height:100%;object-fit:contain}
-.marketing-integrated .marketing-event-gallery .project-image-button.is-rotated img{width:75%;height:133.333%}
-.marketing-integrated .project-gallery-figure figcaption{margin-top:8px;text-align:center}
-.marketing-integrated .project-gallery-figure figcaption p{font-size:.8125rem;font-weight:400;line-height:1.6;color:var(--text-secondary);margin:0}
-@media(max-width:809px){.marketing-integrated .marketing-product-gallery,.marketing-integrated .marketing-event-gallery{grid-template-columns:1fr}}
-.marketing-integrated .figure-viewport{aspect-ratio:auto;height:auto;min-height:0;padding:0;display:block}
-/* User-approved brand recolor of the reconstructed strategy diagram only. */
 .marketing-integrated .project-gallery-figure img[src="assets/need-marketing/hcp-segmentation.png"],
 .project-lightbox img[src="assets/need-marketing/hcp-segmentation.png"]{filter:url(#marketing-strategy-teal)}

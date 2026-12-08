@@ -1,0 +1,23 @@
+/* Home-only hierarchy. Existing data, Hero and shared page styles are reused. */
+.home-page{--home-section-gap:88px;--home-heading-gap:28px;--home-card-gap:24px}
+.home-page>section:not(.hero){margin:var(--home-section-gap) 0 0;padding:0;border:0}
+.home-page>section>h2.home-section-heading,.home-page #contact h2.home-section-heading{font-size:30px;font-weight:600;line-height:1.4;letter-spacing:-.035em;margin:0 0 var(--home-heading-gap);max-width:none;color:var(--ink)}
+.home-page>.featured .project-grid{gap:var(--home-card-gap)}
+.home-page>.featured .project-thumbnail{aspect-ratio:16/9;border-radius:12px;overflow:hidden}
+.home-page>.featured .all-work{margin-top:24px}
+.home-page>.how-i-work{background:transparent;border:0;border-radius:0;box-shadow:none;margin-top:var(--home-section-gap)!important;padding:0!important}
+.home-page .how-i-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+.home-page .how-i-work .how-i-work-item{padding:0;border:0;background:transparent;box-shadow:none}
+.home-page .how-i-work .how-i-work-item h3{font-size:20px;font-weight:600;line-height:1.5;margin:0 0 10px}
+.home-page .how-i-work .how-i-work-item p{font-size:16px;line-height:1.7;margin:0}
+.home-page>.contact.contact-redesign.contact-cards{margin:var(--home-section-gap) 0 0;padding:0 0 80px;gap:40px;align-items:start;background:transparent}
+.home-page .career-journey-timeline .career-timeline{border-radius:12px}
+@media(max-width:809px){
+ .home-page{--home-section-gap:80px;--home-heading-gap:24px}
+ .home-page>section>h2.home-section-heading,.home-page #contact h2.home-section-heading{font-size:28px}
+ .home-page .how-i-work-grid{gap:28px 24px}
+ .home-page .how-i-work .how-i-work-item h3{font-size:18px}
+ .home-page .how-i-work .how-i-work-item p{font-size:15px}
+ .home-page>.contact.contact-redesign.contact-cards{gap:24px}
+}
+@media(max-width:600px){.home-page .how-i-work-grid{grid-template-columns:1fr}}

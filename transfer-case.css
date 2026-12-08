@@ -1,46 +1,22 @@
-/* Editorial primitives are scoped; all other cases retain their current UI. */
-.project-system.transfer-case .detail-section{border-top:0;padding-top:var(--project-section-gap);scroll-margin-top:2rem}
-.project-system.transfer-case .detail-section>h3.case-headline{font-size:1.375rem;line-height:1.5;margin:0 0 1rem;font-weight:600;letter-spacing:-.025em}
-.transfer-case .project-lead{font-size:1.5rem;line-height:1.5;margin:1.25rem 0}
-.transfer-case .case-hero-art{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;margin-top:2rem}
+/* Transfer-summary structures and user-approved source-image treatments only. */
+.transfer-case .case-hero-art{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;margin-top:20px;position:relative}
 .transfer-case .case-hero-art .work-thumbnail{width:100%;aspect-ratio:16/9;pointer-events:none}
 .transfer-case .case-hero-art .thumb-window img{object-fit:contain}
-.transfer-case .case-caption{font-size:.8125rem;color:var(--text-secondary);margin-top:.75rem}
-.transfer-case .case-label{font-size:.8125rem;font-weight:500;color:var(--brand);margin:1.5rem 0 .6rem}
-.transfer-case .case-scope{padding-left:1.1rem;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem}
-.transfer-case .case-text-grid,.transfer-case .case-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:2rem 0}
-.transfer-case h4{font-size:1rem;font-weight:600;line-height:1.5;margin:0 0 .5rem}
-.transfer-case .case-text-grid p,.transfer-case .case-metrics p{margin:0;color:var(--text-secondary)}
-.transfer-case .case-metrics{grid-template-columns:1.65fr 1fr 1fr;align-items:start}
-.transfer-case .case-metrics h4{font-size:2rem;color:var(--brand);letter-spacing:-.04em}
-.transfer-case .case-metrics>div:first-child h4{font-size:2.25rem}
-.transfer-case .case-metrics p{font-size:.875rem}
-.transfer-case .case-decision{margin-top:2.5rem}.transfer-case .case-decision .case-label{margin-top:0}
-.transfer-case .project-image-button{position:relative}
-.transfer-case .case-expand{position:absolute;top:.75rem;right:.75rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;background:var(--white);border-radius:50%;color:var(--brand);font-size:1.5rem}
-.transfer-case .case-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:2rem 0;gap:1.5rem}
+.transfer-case .case-label{font-size:13px;font-weight:500;color:var(--brand);margin:24px 0 10px}
+.transfer-case .case-scope{padding-left:1.1rem;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
+.transfer-case .case-text-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:24px 0}
+.transfer-case .case-text-grid h4{font-size:18px;margin:0 0 10px}
+.transfer-case .case-text-grid p{margin:0}
+.transfer-case .case-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:24px 0;gap:24px}
 .transfer-case .case-timeline li{position:relative;min-width:0}
-.transfer-case .case-timeline li:before{content:'';position:absolute;top:2.6rem;left:0;right:-1.5rem;height:1px;background:var(--line)}
+.transfer-case .case-timeline li:before{content:'';position:absolute;top:2.6rem;left:0;right:-24px;height:1px;background:var(--line)}
 .transfer-case .case-timeline li:last-child:before{right:0}
 .transfer-case .case-node{position:relative;display:block;width:.4rem;height:.4rem;background:var(--text-secondary);border-radius:50%;margin:1rem 0 1.25rem}
-.transfer-case .case-step-number{color:var(--text-secondary);font-size:1rem}
-.transfer-case .case-timeline p{font-size:.875rem;color:var(--text-secondary);margin:0}
-.transfer-case #case-4{background:transparent}
-.transfer-case #case-4 .case-text-grid{grid-template-columns:1fr 1fr;margin-bottom:0}
-.transfer-case .case-result{margin:2rem 0}.transfer-case .case-result .case-label{margin-top:0}
-.transfer-case .case-comparison{display:flex;flex-wrap:wrap;align-items:baseline;gap:1rem;font-size:clamp(1.75rem,3.8vw,3rem);font-weight:600;letter-spacing:-.04em;color:var(--brand)}
-.transfer-case .case-comparison>span:first-child{color:var(--text-secondary)}.transfer-case .case-arrow{font-weight:400}
-.transfer-case .project-section-nav{position:relative;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
-.transfer-case .project-section-nav a{flex-shrink:0;padding:.5rem 0;min-height:2.75rem}
-.transfer-case .project-section-nav a.is-current{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:.4rem}
+.transfer-case .case-step-number{color:var(--text-secondary);font-size:13px}
+.transfer-case .case-timeline h4{font-size:18px;margin:0 0 10px}
+.transfer-case .case-timeline p{margin:0}
 .transfer-case button:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
-@media(max-width:809px){.transfer-case .case-text-grid,.transfer-case .case-metrics,.transfer-case .case-scope,.transfer-case #case-4 .case-text-grid{grid-template-columns:1fr}.transfer-case .case-metrics{gap:1.5rem}.transfer-case .case-timeline{grid-template-columns:1fr;gap:0}.transfer-case .case-timeline li{padding:0 0 1.75rem 1.5rem}.transfer-case .case-timeline li:before{top:0;bottom:0;left:0;right:auto;width:1px;height:auto}.transfer-case .case-timeline li:last-child:before{bottom:auto;height:1.4rem;right:auto}.transfer-case .case-node{position:absolute;left:-.17rem;top:.4rem;margin:0}.transfer-case .case-timeline h4{margin-top:.5rem}.transfer-case .project-lead{font-size:1.25rem}}
+@media(max-width:809px){.transfer-case .case-text-grid,.transfer-case .case-scope{grid-template-columns:1fr}.transfer-case .case-timeline{grid-template-columns:1fr;gap:0}.transfer-case .case-timeline li{padding:0 0 28px 24px}.transfer-case .case-timeline li:before{top:0;bottom:0;left:0;right:auto;width:1px;height:auto}.transfer-case .case-timeline li:last-child:before{bottom:auto;height:1.4rem;right:auto}.transfer-case .case-node{position:absolute;left:-.17rem;top:.4rem;margin:0}.transfer-case .case-timeline h4{margin-top:8px}}
 @media(min-width:810px){.transfer-case .case-node{transform:translateY(-.4rem)}}
-
-
-.project-system.transfer-case #project-1-takeaways>h3.case-headline{font-size:1rem;line-height:1.85}
-@media(max-width:809px){.project-system.transfer-case #project-1-takeaways>h3.case-headline{font-size:.9375rem}}
-/* Explicitly recolored explanatory diagrams; never applied to product screens. */
-.transfer-case img[src="assets/transfer-service-flow.png"],
-.transfer-case img[src="assets/transfer-golden-note.png"]{filter:url(#transfer-diagram-brand)}
+.transfer-case img[src="assets/transfer-service-flow.png"],.transfer-case img[src="assets/transfer-golden-note.png"]{filter:url(#transfer-diagram-brand)}
 .transfer-case img[src="assets/transfer-prototype.png"]{filter:url(#transfer-prototype-brand)}

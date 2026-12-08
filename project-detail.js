@@ -10,6 +10,19 @@ function projectList(items, className = '') {
   items.forEach(text => list.append(projectNode('li', '', text)));
   return list;
 }
+function projectSubheading(title,index,tag='h3') {
+  const heading=projectNode(tag,'project-subheading');
+  heading.append(projectNode('span','project-subheading-number',(['❶','❷','❸','❹','❺','❻','❼','❽','❾','❿'][index]||String(index+1))),projectNode('span','',title));
+  return heading;
+}
+function renderProjectHighlights(parent,items) {
+  const metrics=projectNode('ul','project-highlights project-highlights-'+Math.min(items.length,4));
+  if(items.some(item=>item.value.length>8))metrics.classList.add('project-highlights-has-long-value');
+  items.forEach(item=>{
+    const li=projectNode('li');li.append(projectNode('strong','project-highlight-value',item.value),projectNode('span','project-highlight-label',item.label));
+    if(item.note)li.append(projectNode('span','project-highlight-note',item.note));metrics.append(li);
+  });parent.append(metrics);
+}
 function safeProjectLink(url) {
   try { return new URL(url).protocol === 'https:'; } catch { return false; }
 }
@@ -17,8 +30,6 @@ function safeProjectLink(url) {
 function renderProjectClinicalTrials(parent) {
   const content = clinicalResearch, el = projectNode, list = projectList, safeLink = safeProjectLink;
   const table = el('table', 'clinical-studies');table.setAttribute('aria-label',content.labels.portfolio);
-  const count=el('span','clinical-trial-count',String(content.studies.length));
-  parent.querySelector('.detail-section-title').append(count);
   const showReferences = content.studies.some(study => study.referenceUrl && safeLink(study.referenceUrl));
   const headers = content.labels.columns.slice(0,showReferences ? 7 : 6); headers[1]='단계 / 유형';headers[3]='연구 대상 치료제'; const thead = el('thead'); const hr = el('tr'); headers.forEach(label => { const th = el('th','',label); th.scope = 'col'; hr.append(th); }); thead.append(hr); table.append(thead);
   const tbody = el('tbody');
@@ -108,24 +119,20 @@ function renderProjectFigure(parent, item, lightbox, gallery = false) {
     viewport.setAttribute('role','region');
     viewport.setAttribute('aria-label', item.title + ' 이미지, 좌우로 스크롤할 수 있습니다');
   }
-  const button = projectNode('button', 'project-image-button'); button.type = 'button';
-  button.setAttribute('aria-label', item.title + ' 이미지 확대');
+  const button = projectNode(item.expandable===false?'div':'button', 'project-image-button'+(item.expandable===false?' is-static':''));
+  if(item.expandable!==false){button.type='button';button.setAttribute('aria-label',item.title+' 이미지 확대');}
   const image = projectNode('img'); image.src = item.src; image.alt = item.alt || item.title; image.loading = 'lazy';
   if (item.rotateForDisplay) button.classList.add('is-rotated');
-  button.append(image); button.addEventListener('click', () => lightbox.show(item));
+  const expand=projectNode('span','project-expand','⤢');expand.setAttribute('aria-hidden','true');
+  button.append(image);
+  if(item.expandable!==false){button.append(expand);button.addEventListener('click',()=>lightbox.show(item));}
   viewport.append(button); figure.append(viewport);
   const caption = projectNode('figcaption');
   if (gallery) {
     caption.append(projectNode('p','project-caption-type',item.type),projectNode('h3','',item.title));
   }
   if (item.caption || item.description) caption.append(projectNode('p','',item.caption || item.description));
-  if (item.reconstructed) caption.append(projectNode('p','project-caption-type','Reconstructed Sample'));
-  const original = projectNode('a','figure-enlarge','이미지 크게 보기 ↗');
-  original.href = item.src; original.target = '_blank'; original.rel = 'noopener';
-  original.setAttribute('aria-label',item.title+' 원본 이미지 크게 보기 (새 탭)');
-  if (!gallery) caption.append(original);
   figure.append(caption);
-  if (item.wide && !gallery) figure.append(projectNode('p','figure-hint','이미지를 좌우로 밀어 전체 흐름을 볼 수 있어요.'));
   parent.append(figure);
 }
 
@@ -138,14 +145,14 @@ function renderPatientImplementation(parent, data, lightbox) {
     const button = el('button', 'patient-artifact-button'); button.type = 'button';
     button.setAttribute('aria-label', item.title + ' 원본 이미지 확대');
     const img = el('img'); img.src = item.src; img.alt = item.alt || item.title; img.loading = 'lazy';
-    const icon = el('span', 'patient-expand', '⤢'); icon.setAttribute('aria-hidden', 'true');
+    const icon = el('span', 'project-expand', '⤢'); icon.setAttribute('aria-hidden', 'true');
     button.append(img, icon); button.addEventListener('click', () => lightbox.show(item));
     wrap.append(button);
     if (item.caption) wrap.append(el('figcaption', '', item.caption));
     host.append(wrap);
   };
   (data.paragraphs || []).forEach(text => parent.append(el('p', 'patient-implementation-summary', text)));
-  const evolution = el('div', 'patient-phase'); evolution.append(el('h3', '', 'Product Evolution'));
+  const evolution = el('div', 'project-work-area patient-phase'); evolution.append(el('h3', '', 'Product Evolution'));
   const cards = el('div', 'patient-evolution-grid');
   [
     {step:'STEP 01', title:'PDF MVP', text:'약 500명에게 맞춤형 PDF 요약본 제공', src:'assets/patient-summary-pdf.png', caption:'검사 결과와 치료 이력을 설명하는 환자용 PDF 요약본입니다.'},
@@ -157,7 +164,7 @@ function renderPatientImplementation(parent, data, lightbox) {
   });
   evolution.append(cards); parent.append(evolution);
   const design = data.blocks.find(block => block.title === 'Screen Design');
-  const screen = el('div', 'patient-phase'); screen.append(el('h3', '', design.title), el('p', '', design.text));
+  const screen = el('div', 'project-work-area patient-phase'); screen.append(el('h3', '', design.title), el('p', '', design.text));
   const flow = el('ol', 'patient-user-flow');
   ['홈', '치료 타임라인', '치료 경과 상세'].forEach((label, i) => {
     const item = el('li'); item.append(el('span', '', '0' + (i + 1)), el('strong', '', label)); flow.append(item);
@@ -166,14 +173,8 @@ function renderPatientImplementation(parent, data, lightbox) {
   figure(screen, {...design.figures[0], src:'assets/patient-summary/prototype-flow.png', alt:'치료 타임라인과 치료 경과 상세·용어 풀이 및 기존 기능 정의. 홈 화면은 상단 Product Evolution에 표시됩니다.'});
   parent.append(screen);
   const specs = data.blocks.find(block => block.title === 'Screen Specifications');
-  const specification = el('div', 'patient-phase'); specification.append(el('h3', '', specs.title), el('p', '', specs.text));
-  const disclosure = el('details', 'patient-specifications');
-  const summary = el('summary');
-  summary.append(el('span', 'patient-spec-label', '화면설계서 · 기능명세 및 예외 정책'));
-  const preview = el('img', 'patient-spec-preview'); preview.src = specs.figures[0].src; preview.alt = '화면설계서 미리보기'; preview.loading = 'lazy';
-  summary.append(preview, el('span', 'patient-spec-toggle', '펼쳐보기 / 접기'));
-  disclosure.append(summary); figure(disclosure, specs.figures[0]);
-  specification.append(disclosure, el('p', 'patient-source-note', specs.figures[0].caption)); parent.append(specification);
+  const specification = el('div', 'project-work-area patient-phase'); specification.append(el('h3', '', specs.title), el('p', '', specs.text));
+  figure(specification,{...specs.figures[0],caption:''});parent.append(specification);
 }
 
 function renderProjectCommercialStrategy(parent, items) {
@@ -194,27 +195,26 @@ function renderIntegratedMarketing(parent, data, lightbox) {
   const source=[1,36/255,75/255],delta=source[0]-source[1];
   const shifts=rgb.map((value,index)=>(value-source[index])/delta);
   const filter=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  filter.setAttribute('width','0');filter.setAttribute('height','0');filter.setAttribute('aria-hidden','true');filter.style.position='absolute';
+  filter.setAttribute('width','0');filter.setAttribute('height','0');filter.setAttribute('aria-hidden','true');filter.classList.add('project-palette');
   filter.innerHTML='<defs><filter id="marketing-strategy-teal" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+[1+shifts[0],-shifts[0],0,0,0,shifts[1],1-shifts[1],0,0,0,shifts[2],-shifts[2],1,0,0,0,0,0,1,0].join(' ')+'"/></filter></defs>';
   parent.append(filter);
   const assets=new Map(data.deliverables.map(item=>[item.key,item]));
   const groups=[['hcp-segmentation'],['hcp-brochure','hcp-demo'],[],['medical-congress','congress-exhibition','congress-team'],['sales-enablement']];
-  const captions={'hcp-segmentation':'의료진 타깃 선정 및 단계별 접근 전략 (Reconstructed Sample)','hcp-brochure':'의료진 대상 제품 브로슈어','hcp-demo':'의료진 대상 웹 서비스 소개 영상','medical-congress':'Best of WCLC 2023 학술 세션 운영','congress-exhibition':'학회 전시 자료','congress-team':'학회 현장 활동','sales-enablement':'제품·세일즈 교육 자료'};
+  const captions={'hcp-segmentation':'의료진 타깃 선정 및 단계별 접근 전략','hcp-brochure':'의료진 대상 제품 브로슈어','hcp-demo':'의료진 대상 웹 서비스 소개 영상','medical-congress':'Best of WCLC 2023 학술 세션 운영','congress-exhibition':'학회 전시 자료','congress-team':'학회 현장 활동','sales-enablement':'제품·세일즈 교육 자료'};
   const titles={'hcp-segmentation':'HCP Segmentation & Engagement Strategy','hcp-brochure':'HCP Product Brochure','medical-congress':'Congress Activities','congress-exhibition':'Exhibition Materials','congress-team':'Congress Fieldwork','sales-enablement':'Sales Training Materials'};
   [0,1,3,2,4].forEach((index,position)=>{
     const item=data.items[index];
-    const group=el('article','marketing-work-area'+(index===1?' marketing-product-row':''));
+    const group=el('article','project-work-area marketing-work-area'+(index===1?' marketing-product-row':''));
     const copy=el('div','marketing-work-copy');
-    const title=el('h3','marketing-work-heading');
-    title.append(el('span','marketing-work-number',String(position+1).padStart(2,'0')),el('span','',item.title));
+    const title=projectSubheading(item.title,position);title.classList.add('marketing-work-heading');
     copy.append(title,el('p','',item.summary));
     if(item.events)copy.append(el('p','commercial-event-line',item.events.join(' · ')));
     group.append(copy);
     const connected=groups[index].map(key=>assets.get(key)).filter(asset=>asset?.src && (asset.publicationStatus!=='needs-confirmation'||new URLSearchParams(location.search).has('preview')));
     if(connected.length){
-      const media=el('div',index===3?'marketing-event-gallery':index===1?'marketing-product-gallery':'marketing-work-media');
+      const media=el('div',index===3?'project-media-grid marketing-event-gallery':index===1?'project-media-grid project-media-grid-2 marketing-product-gallery':'marketing-work-media');
       connected.forEach(asset=>{
-        renderProjectFigure(media,{...asset,title:titles[asset.key]||asset.title,caption:captions[asset.key],description:captions[asset.key],reconstructed:false,wide:false},lightbox,true);
+        renderProjectFigure(media,{...asset,title:titles[asset.key]||asset.title,caption:captions[asset.key],description:captions[asset.key],reconstructed:false,wide:false,expandable:false},lightbox,true);
         const caption=media.lastElementChild.querySelector('figcaption');caption.replaceChildren(el('p','',captions[asset.key]));
       });
       group.append(media);
@@ -250,7 +250,14 @@ function renderProjectDeliverables(parent, items, lightbox) {
 function renderPortfolioProject(root, page) {
   const el = projectNode;
   root.classList.add('project-system');
-  if (page.id === 3) root.classList.add('operations-case');
+  if (page.id === 3) {
+    root.classList.add('operations-case');
+    const rgb=getComputedStyle(document.documentElement).getPropertyValue('--brand').trim().match(/[a-f\d]{2}/gi).map(v=>parseInt(v,16)/255);
+    const [r,g,b]=rgb;
+    const palette=document.createElementNS('http://www.w3.org/2000/svg','svg');palette.classList.add('project-palette');palette.setAttribute('aria-hidden','true');
+    palette.innerHTML='<defs><filter id="operations-framework-brand" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="'+[1-r,0,0,0,r,0,1-g,0,0,g,0,0,1-b,0,b,0,0,0,1,0].join(' ')+'" result="branded"/><feFlood x="50%" y="0%" width="50%" height="100%" flood-color="white" result="accentArea"/><feComposite in="branded" in2="accentArea" operator="in" result="accent"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="accent"/></feMerge></filter></defs>';
+    root.append(palette);
+  }
   if (page.type === 'clinical') root.classList.add('clinical-detail');
   if (page.type === 'commercial') root.classList.add('commercial-detail');
   document.title = page.header.title + ' | 최예린 · Yelin Choi';
@@ -258,10 +265,11 @@ function renderPortfolioProject(root, page) {
   const header = el('header','project-header');
   header.append(el('p','eyebrow',page.header.category),el('h1','',page.header.title));
   const meta = el('dl','project-header-meta');
-  [['소속',page.header.organization],['수행 기간',page.header.period]].forEach(([label,value]) => {
+  const role=page.facts.find(([label])=>label==='역할');
+  [['소속',page.header.organization],['수행 기간',page.header.period],...(role?[role]:[])].forEach(([label,value]) => {
     const group = el('div'); group.append(el('dt','',label),el('dd','',value)); meta.append(group);
   });
-  header.append(meta,el('p','project-lead',page.header.lead)); root.append(header);
+  header.append(el('p','project-lead',page.header.lead),meta); root.append(header);
   const sections = [
     {key:'overview',title:'Overview',kind:'overview'},
     {key:'highlights',title:'Key Highlights',kind:'highlights'},
@@ -277,24 +285,22 @@ function renderPortfolioProject(root, page) {
   const lightbox = createProjectLightbox(root);
   const content = el('div','project-content'); root.insertBefore(content,root.querySelector('dialog'));
   sections.forEach((data,index) => {
-    const section = el('section','detail-section'); section.id = sectionId(data.key);
+    const section = el('section','detail-section'+(['overview','highlights'].includes(data.key)?'':' is-divided')); section.id = sectionId(data.key);section.dataset.section=data.key;
     const heading = el('h2','detail-editorial-heading'); heading.id = section.id + '-heading';
     heading.append(el('span','detail-section-number',String(index+1).padStart(2,'0')),el('span','detail-section-title',data.title));
     section.append(heading);
+    if(data.key==='outcomes'&&page.outcomeHighlights?.length){
+      renderProjectHighlights(section,page.outcomeHighlights);
+      section.lastElementChild.classList.add('project-result-highlights');
+    }
     if (page.id === 1) {
       renderTransferCaseSection(section,data.key,page,lightbox);
     } else if (data.kind === 'overview') {
       page.overview.forEach(text => section.append(el('p','',text)));
       const facts = el('dl','project-overview-facts');
-      page.facts.forEach(([label,value]) => { const group = el('div'); group.append(el('dt','',label),el('dd','',value)); facts.append(group); }); section.append(facts);
+      page.facts.filter(([label])=>label!=='역할').forEach(([label,value]) => { const group = el('div'); group.append(el('dt','',label),el('dd','',value)); facts.append(group); }); section.append(facts);
     } else if (data.kind === 'highlights') {
-      const metrics = el('ul','project-highlights'); metrics.style.setProperty('--highlight-count',page.highlights.length);
-      page.highlights.forEach(item => {
-        const li = el('li'); const value = el('strong','project-highlight-value',item.value);
-        if (item.value.length > 12) value.classList.add('is-long');
-        li.append(value,el('span','project-highlight-label',item.label));
-        if (item.note) li.append(el('span','project-highlight-note',item.note)); metrics.append(li);
-      }); section.append(metrics);
+      renderProjectHighlights(section,page.highlights);
       if (page.highlightNote) section.append(el('p','project-highlight-context',page.highlightNote));
     } else if (data.kind === 'clinical-trials') renderProjectClinicalTrials(section);
     else if (data.kind === 'clinical-responsibilities') renderProjectClinicalDuties(section);
@@ -305,22 +311,22 @@ function renderPortfolioProject(root, page) {
     else if (data.kind === 'commercial-deliverables') renderProjectDeliverables(section,data.items,lightbox);
     else {
       (data.paragraphs || []).forEach(text => section.append(el('p','',text)));
-      (data.blocks || []).forEach(block => { section.append(el('h3','',block.title),el('p','',block.text)); (block.figures || []).forEach(item => renderProjectFigure(section,item,lightbox)); });
+      (data.blocks || []).forEach((block,blockIndex) => {
+        const area=el('article','project-work-area');
+        const heading=['strategy','decisions'].includes(data.key)?projectSubheading(block.title,blockIndex):el('h3','',block.title);
+        area.append(heading,el('p','',block.text));(block.figures||[]).forEach(item=>renderProjectFigure(area,item,lightbox));section.append(area);
+      });
       (data.figures || []).filter(Boolean).forEach(item => renderProjectFigure(section,item,lightbox));
       if (data.feedback?.length) {
         const feedback = el('div','project-user-feedback');
-        feedback.append(el('p','feedback-eyebrow','User Feedback'),el('h3','feedback-heading','사용자 피드백 요약'));
+        feedback.append(el('p','feedback-eyebrow','User Feedback'),el('h3','feedback-heading','사용자 피드백'));
         const cards=el('div','feedback-grid');
         data.feedback.forEach((item,index) => {
-          const card = el('article','feedback-card');
-          const avatar=el('div','feedback-avatar',String.fromCharCode(65+index));avatar.setAttribute('aria-hidden','true');
-          const content=el('div','feedback-message');
-          content.append(el('h4','feedback-user','사용자 '+String.fromCharCode(65+index)));
-          const bubble=el('div','feedback-bubble');
-          bubble.append(el('p','feedback-value',item.value),el('p','feedback-insight',item.insight));
-          content.append(bubble);card.append(avatar,content);cards.append(card);
+          const card = el('figure','feedback-card');
+          const avatar=el('img','feedback-portrait feedback-portrait-'+(index+1));avatar.src='assets/feedback-avatars/forest-teal-portraits.png';avatar.alt='';avatar.setAttribute('aria-hidden','true');card.append(avatar);
+          card.append(el('blockquote','feedback-quote','“'+item.insight+'”'),el('figcaption','feedback-attribution','— '+item.attribution));cards.append(card);
         });
-        feedback.append(cards,el('p','feedback-note','기존 사용자 피드백을 익명화해 정리한 인사이트입니다. 직접 인용이 아닙니다.'));
+        feedback.append(cards);
         section.append(feedback);
       }
     }

@@ -105,7 +105,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   if (!href || href.startsWith('#')) return;
   const target = new URL(href, location.href);
   if (target.origin === location.origin && target.pathname.endsWith('.html')) {
-    target.searchParams.set('v', '20261208-final-public');
+    target.searchParams.set('v', '20261208-hierarchy-release');
     link.setAttribute('href', target.pathname.split('/').pop() + target.search + target.hash);
   }
 });

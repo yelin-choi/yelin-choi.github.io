@@ -1,5 +1,4 @@
 /* Scoped to Clinical Trials; shared data and other sections are unchanged. */
-#clinical-portfolio .clinical-trial-count{display:inline-block;margin-left:12px;font-size:14px;font-weight:400;color:var(--text-secondary);vertical-align:middle}
 #clinical-portfolio .clinical-studies{font-size:.9375rem;line-height:1.65}
 #clinical-portfolio .clinical-studies th,#clinical-portfolio .clinical-studies td{padding:18px 10px;vertical-align:top;overflow-wrap:break-word}
 #clinical-portfolio .clinical-studies thead th{font-size:.8125rem;white-space:normal;font-weight:600}
@@ -39,13 +38,13 @@
 }
 @media(prefers-reduced-motion:reduce){#clinical-portfolio .clinical-study-row,#clinical-portfolio .clinical-chevron{transition:none}}
 /* Compact comparison view; names, stage/type, and sponsors stay on one line. */
-#clinical-portfolio .clinical-studies{font-size:13px;line-height:1.55}
+#clinical-portfolio .clinical-studies{font-size:12px;line-height:1.55}
 #clinical-portfolio .clinical-studies th,#clinical-portfolio .clinical-studies td{padding:15px 10px;height:auto;min-height:0}
-#clinical-portfolio .clinical-studies thead th{font-size:13px;font-weight:600;white-space:nowrap}
-#clinical-portfolio .clinical-study-toggle{font-size:14px;white-space:nowrap}
-#clinical-portfolio .clinical-phase{font-size:13px;font-weight:400;white-space:nowrap}
-#clinical-portfolio .clinical-markers{font-size:13px;font-weight:500}
-#clinical-portfolio .clinical-study-row>td:last-child{font-size:13px;white-space:nowrap;padding-right:26px}
+#clinical-portfolio .clinical-studies thead th{font-size:12px;font-weight:600;white-space:nowrap}
+#clinical-portfolio .clinical-study-toggle{font-size:13px;white-space:nowrap}
+#clinical-portfolio .clinical-phase{font-size:12px;font-weight:400;white-space:nowrap}
+#clinical-portfolio .clinical-markers{font-size:12px;font-weight:500}
+#clinical-portfolio .clinical-study-row>td:last-child{font-size:12px;white-space:nowrap;padding-right:26px}
 #clinical-portfolio .clinical-studies thead th:nth-child(1){width:18.5%}
 #clinical-portfolio .clinical-studies thead th:nth-child(2){width:14%}
 #clinical-portfolio .clinical-studies thead th:nth-child(3){width:19%}
@@ -58,3 +57,6 @@
  #clinical-portfolio .clinical-study-expanded>td{padding:0}
  #clinical-portfolio .clinical-study-toggle{white-space:normal}
 }
+
+.project-system #clinical-portfolio>h2.detail-editorial-heading{font-size:22px}
+@media(min-width:1100px){#clinical-portfolio .clinical-studies{width:calc(100% + 64px);margin-left:-32px}}

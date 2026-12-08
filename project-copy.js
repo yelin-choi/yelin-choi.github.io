@@ -51,17 +51,31 @@
     {title:'Workflow & Development',text:'채널톡(Channel.io API)의 상담 기록 수집과 네이버 클로바 STT의 음성·텍스트 변환을 연계하도록 설계했습니다. 이후 대화록 통합, AWS Bedrock의 LLM을 통한 요약·평가, Excel 자동 기록 순서로 워크플로를 구성했습니다. 개발팀과 자동 실행 구조를 협의했습니다.'}
   ];
   p[5].sections[2].paragraphs=['상담 피드백 작성 시간이 30분에서 5분으로 약 83% 줄었습니다. 상담 요약·개선점·이슈 분류를 같은 양식으로 저장해 반복 이슈 점검과 신규 상담사 교육에 활용할 수 있도록 정리했습니다.'];
-  p[5].sections[1].figures.forEach(f=>f.caption='상담 요약·개선점·이슈 카테고리를 정리한 QA(품질 점검) 리포트입니다. 목록의 워크플로우 썸네일은 실제 화면이 아닌 개념도입니다.');
+  p[5].sections[1].figures.forEach(f=>f.caption='상담 요약·개선점·이슈 카테고리를 정리한 QA(품질 점검) 리포트입니다.');
   p[6].header.lead='유방암 임상연구 8건의 환자 일정·연구 절차·임상 데이터를 관리했습니다.';
   p[6].sections=p[6].sections.filter(section=>section.key!=='knowledge');
   p[6].overview=['유방암 임상연구 8건에 연구간호사로 참여했습니다. 연구대상자 스크리닝·등록 지원, 방문·검사·시험약 투여 일정, 원자료·임상 데이터 관리, 모니터링 대응을 담당했습니다. 제약사가 주도하는 임상시험, 연구자가 주도하는 연구, 시판 후 조사를 운영했습니다.'];
   // Remove generic conclusions that repeated the preceding work and outcomes.
   Object.values(p).forEach(page=>page.takeaways=[]);
   // Highlight metrics once; retain outcomes only when they add new evidence.
-  p[2].sections.find(section=>section.key==='outcomes').paragraphs=['요약본 이용 후 수집한 사용자 피드백을 개인정보 없이 정리했습니다.'];
-  [3,5].forEach(id=>{p[id].sections=p[id].sections.filter(section=>section.key!=='outcomes');});
+  const patientOutcomes=p[2].sections.find(section=>section.key==='outcomes');
+  patientOutcomes.paragraphs=[];
+  patientOutcomes.feedback=[
+    {insight:'CT 결과지를 받아도 무슨 뜻인지 몰라 답답했는데, 요약본을 보고 나서 제 검사 결과를 이해할 수 있었어요.',attribution:'45세 여성, 유방암 환자'},
+    {insight:'저도 암 환자이고 병원 이사장으로 일하고 있지만, 이런 서비스는 처음이에요. 암 환자들에게 정말 필요한 서비스라고 생각합니다.',attribution:'62세 남성, 전립선암 환자'},
+    {insight:'진료받고 나면 가족들에게 설명하기 어려웠는데, 이제는 요약된 치료 기록을 함께 보면서 이야기할 수 있어서 좋았어요.',attribution:'63세 남성, 대장암 환자'}
+  ];
+  [3,5].forEach(id=>{
+    const outcomes=p[id].sections.find(section=>section.key==='outcomes');
+    outcomes.paragraphs=[];outcomes.figures=[];
+  });
+  p[1].outcomeHighlights=p[1].highlights.filter(item=>item.value.includes('60~90'));
+  p[2].outcomeHighlights=p[2].highlights;
+  p[3].outcomeHighlights=p[3].highlights.slice(0,2);
+  p[5].outcomeHighlights=p[5].highlights;
   const marketing=p[4].sections.find(section=>section.key==='strategy');
   p[4].highlightNote='';
+  [2,3,5,6].forEach(id=>{p[id].highlightNote='';});
   marketing.kind='commercial-integrated';
   marketing.deliverables=p[4].sections.find(section=>section.key==='deliverables').items;
   Object.assign(marketing.deliverables.find(item=>item.key==='hcp-segmentation'),{

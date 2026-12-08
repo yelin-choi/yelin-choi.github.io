@@ -2,3 +2,5 @@
 .operations-case .project-figure .figure-viewport{border:0;background:transparent;border-radius:1rem}
 .operations-case img[src^="assets/consultation-operations/"]{clip-path:inset(.35% round 2.5%);background:var(--white)}
 .operations-case .project-figure .project-image-button{background:transparent}
+.operations-case img[src="assets/consultation-operations/improvement-framework.png"]{filter:url(#operations-framework-brand)}
+@media(min-width:810px){.operations-case .project-figure:has(img[src="assets/consultation-operations/touchpoint-map.png"]),.operations-case .project-figure:has(img[src="assets/consultation-operations/consultation-storyboard.png"]){width:70%;margin-left:auto;margin-right:auto}}

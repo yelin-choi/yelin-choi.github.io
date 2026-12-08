@@ -25,3 +25,14 @@ body{color:var(--body)}
 h1,h2,h3,h4,h5,h6{color:var(--ink)}
 .site-header .brand{color:var(--ink)}
 .hero-domains{color:var(--brand)}
+/* Home contact: compact channel cards alongside the existing introduction. */
+#contact.contact-cards>.contact-methods{grid-auto-rows:auto;gap:16px}
+#contact.contact-cards .contact-card{height:auto;min-height:132px;padding:24px;border:0;border-radius:12px;background:var(--muted);box-shadow:none}
+#contact.contact-cards .contact-card:hover,#contact.contact-cards .contact-card:focus-within{transform:none}
+#contact.contact-cards .contact-card-link{display:flex;flex-direction:row;align-items:center;gap:12px}
+#contact.contact-cards .contact-card-icon,#contact.contact-cards .contact-card-icon svg{width:24px;height:24px;color:var(--brand)}
+#contact.contact-cards .contact-card-title{font-size:18px;font-weight:500;line-height:1.5;color:var(--ink)}
+#contact.contact-cards .contact-card-arrow{top:24px;right:24px;font-size:18px;color:var(--brand)}
+#contact.contact-cards .contact-email-detail{margin-top:12px;gap:8px}
+#contact.contact-cards .contact-email-text,#contact.contact-cards .contact-linkedin-name{font-size:14px;line-height:1.6;color:var(--text-secondary)}
+#contact.contact-cards .contact-linkedin-name{display:block;margin-top:12px}
