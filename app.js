@@ -28,7 +28,6 @@ function renderClinicalResearch(root, content) {
   const section = key => { const node = el('section', 'detail-section'); node.id = 'clinical-' + key; node.append(el('h2', '', content.labels[key])); root.append(node); return node; };
   const list = (items, cls = '') => { const ul = el('ul', cls); items.forEach(text => ul.append(el('li', '', text))); return ul; };
   const safeLink = url => { try { return new URL(url).protocol === 'https:'; } catch { return false; } };
-  root.append(el('p', 'clinical-english-title', content.englishTitle));
   const overview = section('overview'); overview.append(el('p', '', content.overview));
   const facts = el('dl', 'clinical-facts'); content.facts.forEach(([key,value]) => { const group = el('div'); group.append(el('dt', '', key),el('dd', '', value));facts.append(group); }); overview.append(facts);
   const glance = section('glance'); const metrics = el('ul', 'detail-metrics clinical-metrics'); content.metrics.forEach(([value,label]) => { const item = el('li'); item.append(el('strong','',value),el('span','',label)); metrics.append(item); }); glance.append(metrics);
@@ -54,7 +53,13 @@ function renderClinicalResearch(root, content) {
     cell.append(panel);expanded.append(cell);toggle.addEventListener('click',()=>{expanded.hidden=!expanded.hidden;toggle.setAttribute('aria-expanded',String(!expanded.hidden));toggleText.textContent=expanded.hidden?content.labels.expand+' +':content.labels.collapse+' −';});tbody.append(row,expanded);
   });
   table.append(tbody);portfolio.append(table);
-  const responsibilities=section('responsibilities');const steps=el('ol','clinical-responsibilities');content.responsibilities.forEach(([title,items])=>{const li=el('li');li.append(el('h3','',title),list(items));steps.append(li);});responsibilities.append(steps);
+  const responsibilities=section('responsibilities');
+  const duties=el('table','clinical-duties');duties.setAttribute('aria-labelledby','clinical-duties-heading');responsibilities.querySelector('h2').id='clinical-duties-heading';
+  const dutiesBody=el('tbody');
+  content.responsibilities.forEach(([english,korean,summary])=>{
+    const row=el('tr');const name=el('th');name.scope='row';name.append(el('span','clinical-duty-name',english),el('span','clinical-duty-translation',korean));
+    row.append(name,el('td','',summary));dutiesBody.append(row);
+  });duties.append(dutiesBody);responsibilities.append(duties);
   const knowledge=section('knowledge');knowledge.append(el('p','clinical-knowledge-intro',content.knowledgeIntro));const domains=el('div','clinical-domains');content.knowledge.forEach(([title,tags,description])=>{const article=el('article');article.append(el('h3','',title),list(tags,'clinical-tags'),el('p','',description));domains.append(article);});knowledge.append(domains);
   const takeaways=section('takeaways');content.takeaways.forEach(text=>takeaways.append(el('p','',text)));
 }
@@ -64,7 +69,6 @@ function renderCommercialProject(root, content) {
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; };
   const section = (key) => { const node = el('section', 'detail-section'); node.id = 'commercial-' + key; node.append(el('h2', '', content.labels[key])); root.append(node); return node; };
   const list = (items, className = '') => { const ul = el('ul', className); items.forEach(text => ul.append(el('li', '', text))); return ul; };
-  root.append(el('p', 'commercial-english-title', content.englishTitle));
   const overview = section('overview');
   overview.append(el('p', '', content.overview), el('p', 'commercial-context', content.context));
   const facts = el('dl', 'commercial-facts');
@@ -75,13 +79,12 @@ function renderCommercialProject(root, content) {
   content.metrics.forEach(([value, label]) => { const item = el('li'); item.append(el('strong', '', value), el('span', '', label)); metrics.append(item); });
   contributions.append(metrics, el('p', 'commercial-metric-note', content.metricNote));
   const strategy = section('strategy');
-  const flow = el('ol', 'commercial-workflow'); content.workflow.forEach(text => flow.append(el('li', '', text))); strategy.append(flow);
-  const areas = el('div', 'commercial-areas');
+  const areas = el('div', 'commercial-strategy-rows');
   content.strategy.forEach(area => {
-    const article = el('article', 'commercial-area');
-    article.append(el('h3', '', area.title), el('p', '', area.summary), list(area.tasks, 'commercial-tasks'));
-    if (area.events) article.append(el('h4', '', content.labels.events), list(area.events, 'commercial-events'));
-    article.append(el('p', 'commercial-outputs', content.labels.outputs + ' · ' + area.outputs.join(' / '))); areas.append(article);
+    const article = el('article', 'commercial-strategy-row');
+    const copy = el('div', 'commercial-strategy-copy');copy.append(el('p', '', area.summary));
+    if (area.events) copy.append(el('p', 'commercial-event-line', area.events.join(' · ')));
+    article.append(el('h3', '', area.title),copy);areas.append(article);
   });
   strategy.append(areas);
   const deliverables = section('deliverables');
@@ -93,16 +96,16 @@ function renderCommercialProject(root, content) {
   dialog.setAttribute('aria-label', content.labels.enlarge); dialog.append(close, enlargedImage, enlargedCaption);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
-  content.deliverables.forEach(item => {
+  content.deliverables.filter(item => item.key !== 'patient-communications' || item.serviceReferral === true).forEach(item => {
     const figure = el('figure', 'commercial-deliverable');
     if (item.src) {
       const button = el('button', 'commercial-image-trigger'); button.type = 'button'; button.setAttribute('aria-label', item.title + ' ' + content.labels.enlarge);
       const image = el('img'); image.src = item.src; image.alt = item.title; image.loading = 'lazy'; button.append(image);
       button.addEventListener('click', () => { enlargedImage.src = item.src; enlargedImage.alt = item.title; enlargedCaption.textContent = item.title; dialog.showModal(); }); figure.append(button);
     } else {
-      const placeholder = el('div', 'commercial-placeholder'); placeholder.append(el('span', '', item.type), el('strong', '', content.labels.placeholder)); figure.append(placeholder);
+      const visual = el('div', 'commercial-type-visual', item.type); figure.append(visual);
     }
-    const caption = el('figcaption'); caption.append(el('p', 'commercial-deliverable-type', item.type), el('h3', '', item.title), el('p', '', item.description));
+    const caption = el('figcaption'); if (item.src) caption.append(el('p', 'commercial-deliverable-type', item.type)); caption.append(el('h3', '', item.title));
     if (item.reconstructed) caption.append(el('p', 'commercial-reconstructed', content.labels.reconstructed));
     figure.append(caption); gallery.append(figure);
   });
@@ -250,6 +253,47 @@ if (detail) {
     const contact = document.createElement('a'); contact.className = 'button primary'; contact.href = 'mailto:ajh02060@gmail.com'; contact.textContent = '프로젝트 문의하기'; actions.append(next,contact); detail.append(actions);
   } else { const h = document.createElement('h1'); h.textContent = '프로젝트를 찾을 수 없습니다.'; detail.append(h); }
 }
+// KR editorial convention: English headings, Korean copy and metadata labels.
+if (detail) {
+  const headingLabels = {
+    '핵심 기여':'Key Contributions', '담당 범위':'Scope',
+    '해결해야 했던 문제':'The Problem', '내가 내린 판단':'Key Decisions',
+    '구현과 검증':'Implementation & Validation', '결과와 배운 점':'Outcomes & Learnings',
+    '담당 업무 및 기여':'Responsibilities', '주요 성과':'Outcomes',
+    '문제 발견':'The Problem', '문제 정의':'The Problem',
+    '가설과 요약 기준':'Hypothesis & Summary Criteria', 'AI Agent 설계':'AI Agent Design',
+    '2단계 파일럿':'Two-stage Pilot', '성과':'Outcomes',
+    '가설과 MVP 기획':'Hypothesis & MVP', 'PDF에서 인앱 서비스로':'From PDF to In-app',
+    '성과와 사용자 반응':'Outcomes & Feedback', '가설':'Hypothesis', '실행':'Execution',
+    '서비스 흐름':'Service Flow', '골든노트 · 요약 기준':'Golden Notes',
+    '교수님용 Web 프로토타입':'Web Prototype', '서비스 산출물':'Deliverables',
+    '상담 서비스 운영 흐름':'Service Operations Flow', '상담 QA 리포트':'Consultation QA Report',
+    '주요 참여 학술대회':'Selected Congresses',
+    '의료진 세분화 및 Engagement 전략 도식':'HCP Engagement Strategy',
+    '의료진 대상 제품 브로슈어':'HCP Product Brochure', '학술대회 현장 사진':'Congress Activities',
+    '학회 전시 자료':'Exhibition Materials', '영업 교육 자료':'Sales Training Materials',
+    '환자 대상 서비스 소개 인포그래픽 및 카드뉴스':'Patient Communications',
+    '공개 논문·연구 자료':'Publications & References'
+  };
+  detail.querySelectorAll('h2,h3,h4').forEach(heading => {
+    const label = heading.textContent.trim();
+    if (headingLabels[label]) heading.textContent = headingLabels[label];
+  });
+  detail.querySelectorAll('.case-number').forEach(number => number.remove());
+  detail.querySelectorAll(':scope > .detail-section').forEach((section,index) => {
+    const heading = section.querySelector(':scope > h2');
+    if (!heading) return;
+    const number = document.createElement('span'); number.className = 'detail-section-number';
+    number.textContent = String(index + 1).padStart(2,'0');
+    const title = document.createElement('span'); title.className = 'detail-section-title'; title.textContent = heading.textContent;
+    heading.replaceChildren(number,title); heading.classList.add('detail-editorial-heading');
+  });
+  const factLabels = {'Company':'회사','Organization':'소속','Role':'역할','Domain':'분야','Scope':'담당 범위','Period':'기간','Therapeutic Area':'질환 영역'};
+  detail.querySelectorAll('.clinical-facts dt,.commercial-facts dt').forEach(term => {
+    if (factLabels[term.textContent]) term.textContent = factLabels[term.textContent];
+  });
+}
+
 const copy = document.querySelector('#copy-email');
 const primaryCopy = document.querySelector('.contact-card-copy-trigger, .contact .button.primary');
 if (copy || primaryCopy) {
@@ -292,7 +336,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   if (!href || href.startsWith('#')) return;
   const target = new URL(href, location.href);
   if (target.origin === location.origin && target.pathname.endsWith('.html')) {
-    target.searchParams.set('v', '20261208-release2');
+    target.searchParams.set('v', '20261208-release3');
     link.setAttribute('href', target.pathname.split('/').pop() + target.search + target.hash);
   }
 });

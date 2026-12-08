@@ -274,49 +274,14 @@ const clinicalResearch = {
     }
   ],
   "responsibilities": [
-    [
-      "01. Patient Screening & Enrollment",
-      [
-        "임상시험 프로토콜 및 선정·제외 기준 확인",
-        "연구대상자 스크리닝 및 등록 업무",
-        "연구대상자 동의 절차 지원"
-      ]
-    ],
-    [
-      "02. Patient & Visit Management",
-      [
-        "연구대상자 방문 일정 관리",
-        "프로토콜에 따른 검사 및 진료 일정 조율",
-        "연구대상자 커뮤니케이션"
-      ]
-    ],
-    [
-      "03. Investigational Product Management",
-      [
-        "프로토콜에 따른 시험약 관련 업무",
-        "시험약 투여 일정 및 관련 기록 관리 지원"
-      ]
-    ],
-    [
-      "04. Clinical Data Management",
-      [
-        "원자료(Source Documents) 관리",
-        "eCRF 데이터 입력 및 관리",
-        "임상 데이터의 정확성 및 일관성 확인"
-      ]
-    ],
-    [
-      "05. Clinical Trial Monitoring",
-      [
-        "CRA 모니터링 대응",
-        "SDV(Source Data Verification) 대응",
-        "연구 관련 문서 및 데이터 확인"
-      ]
-    ]
+    ["Screening & Enrollment", "대상자 스크리닝 및 등록", "선정·제외 기준 확인, 연구대상자 동의 절차 지원 및 등록"],
+    ["Clinical Trial Operations", "임상시험 운영", "대상자 방문, 검사, 진료 및 시험약 투여 일정 관리, 대상자 커뮤니케이션"],
+    ["Clinical Data & Documentation", "임상 데이터 및 문서 관리", "원자료 관리, eCRF 입력, 데이터 정확성 및 일관성 확인"],
+    ["Monitoring Support", "모니터링 대응", "CRA 모니터링 및 SDV 대응"]
   ],
   "knowledge": [
     [
-      "A. Biomarkers | 바이오마커",
+      "Biomarkers",
       [
         "ER",
         "PR",
@@ -327,7 +292,7 @@ const clinicalResearch = {
       "환자의 임상적·분자적 특성에 따른 환자 분류 및 치료 전략에 대한 이해."
     ],
     [
-      "B. Therapeutic Modalities | 항암 치료 기전",
+      "Therapeutic Modalities",
       [
         "SERD",
         "ADC",
@@ -341,7 +306,7 @@ const clinicalResearch = {
       "다양한 유방암 치료제의 작용 기전 및 치료 대상 환자군에 대한 이해."
     ],
     [
-      "C. Diagnostic Technologies | 진단 및 검사 기술",
+      "Diagnostic Technologies",
       [
         "PAM50",
         "Whole Exome Sequencing (WES)",
@@ -350,7 +315,7 @@ const clinicalResearch = {
       "분자진단 및 유전체 분석 결과가 환자 선정과 치료 전략에 활용되는 방식에 대한 이해."
     ],
     [
-      "D. Clinical Research | 임상연구",
+      "Clinical Research",
       [
         "Phase II",
         "Phase III",
@@ -369,12 +334,12 @@ const clinicalResearch = {
     "TARGIT-B": "국제 RCT와 국내 기관에서의 운영 형태는 구분합니다. Phase와 국내 운영 분류는 확인 전까지 지정하지 않습니다."
   },
   "labels": {
-    "overview": "01. Overview | 프로젝트 개요",
-    "glance": "02. Research at a Glance | 임상연구 경험 요약",
-    "portfolio": "03. Clinical Trial Portfolio | 담당 임상연구",
-    "responsibilities": "04. My Responsibilities | 주요 담당 업무",
-    "knowledge": "05. Clinical Domain Knowledge | 임상연구를 통해 쌓은 지식",
-    "takeaways": "06. Key Takeaways | 경험을 통해 배운 점",
+    "overview": "Overview",
+    "glance": "Research at a Glance",
+    "portfolio": "Clinical Trials",
+    "responsibilities": "Responsibilities",
+    "knowledge": "Clinical Knowledge",
+    "takeaways": "Key Takeaways",
     "tableCaption": "담당 유방암 임상연구 8건 · 연구명을 눌러 상세 내용을 확인하세요.",
     "columns": [
       "연구명",

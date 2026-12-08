@@ -212,101 +212,48 @@ const commercialProject = {
   "metrics": [
     [
       "120회+",
-      "전공의·전문의 대상 미팅"
+      "의료진 미팅"
     ],
     [
       "10종+",
-      "의료진 대상 마케팅 콘텐츠 기획·제작"
+      "마케팅 콘텐츠 기획·제작"
     ],
     [
       "50명",
-      "영업 인력 대상 제품·세일즈 교육"
+      "영업 인력 교육"
     ],
     [
       "4회+",
-      "국내 주요 학술대회 참여"
+      "국내 학술대회 참여"
     ]
   ],
-  "metricNote": "제품 기획·자문·협업 논의를 포함한 미팅과 콘텐츠 제작·교육·학회 참여의 수행 규모입니다.",
+  "metricNote": "매출이나 계약 성과가 아닌 실제 업무 수행 규모입니다. 의료진 미팅에는 제품 기획·자문·협업 논의가 포함됩니다.",
   "strategy": [
     {
-      "title": "A. 의료진 세분화 및 타깃 선정",
-      "summary": "서비스 수요와 관계 단계에 따라 의료진 접점의 우선순위를 정했습니다.",
-      "tasks": [
-        "암종·진료과별 서비스 수요 분석",
-        "우선 접근 대상 의료진 정의",
-        "잠재 협업 의료진부터 핵심 파트너까지 관계 단계별 접근 전략 설계"
-      ],
-      "outputs": [
-        "의료진 세분화 매트릭스",
-        "Engagement 전략 도식"
-      ]
+      "title": "Customer Segmentation",
+      "summary": "암종·진료과별 서비스 수요 분석, 의료진 관계 단계별 접근 전략 수립"
     },
     {
-      "title": "B. 제품 메시지 및 마케팅 콘텐츠 기획",
-      "summary": "타깃별 요구에 맞춰 제품의 가치를 설명하는 메시지와 자료를 만들었습니다.",
-      "tasks": [
-        "타깃별 제품 핵심 메시지 정의",
-        "교수진 대상 회사 및 제품 소개 자료 제작",
-        "의료진 대상 제품 브로슈어 제작",
-        "이메일 캠페인 콘텐츠 및 디자인 기획",
-        "NCCN·ESMO 임상진료지침 기반 의료 콘텐츠 검수"
-      ],
-      "outputs": [
-        "제품 소개서",
-        "브로슈어",
-        "이메일 캠페인"
-      ]
+      "title": "Product Marketing",
+      "summary": "제품 핵심 메시지 정의, 소개서·브로슈어·이메일 콘텐츠 제작 및 NCCN·ESMO 임상진료지침 기반 의료 콘텐츠 검수"
     },
     {
-      "title": "C. 의료진 커뮤니케이션 및 세일즈",
-      "summary": "현장의 요구를 듣고 제품을 설명하며, 서비스 도입과 협력 가능성을 논의했습니다.",
-      "tasks": [
-        "전공의·전문의 대상 제품 소개 및 시연",
-        "의료진 대상 직접 세일즈",
-        "병원 단위 서비스 도입 제안 및 협력 논의",
-        "제품 기획·자문·협업·세일즈를 포함한 의료진 미팅 120회 이상 수행"
-      ],
-      "outputs": [
-        "제품 소개·시연 자료",
-        "서비스 도입 제안 자료"
-      ]
+      "title": "HCP Engagement & Sales",
+      "summary": "제품 소개 및 시연, 직접 세일즈, 병원 단위 서비스 도입 및 협력 논의"
     },
     {
-      "title": "D. 학술대회 및 전시 마케팅",
-      "summary": "학술대회 현장에서 콘텐츠와 제품 시연을 통해 의료진 접점을 넓혔습니다.",
-      "tasks": [
-        "학회 전시용 브로슈어·포스터 콘텐츠 제작",
-        "전시 부스 운영 지원",
-        "의료진 대상 서비스 소개 및 시연",
-        "학술 세션 현장 운영 지원"
-      ],
+      "title": "Event Marketing",
+      "summary": "학회 전시 콘텐츠 제작, 부스 운영 및 학술 세션 운영 지원",
       "events": [
         "GBCC 2024",
         "한국유방암학회 2023 추계학술대회",
         "Best of WCLC 2023",
         "기타 학술대회"
-      ],
-      "outputs": [
-        "학회 부스 사진",
-        "전시 자료",
-        "현장 활동 사진"
       ]
     },
     {
-      "title": "E. Sales Enablement | 영업 지원 및 교육",
-      "summary": "영업 인력이 일관되게 제품을 설명하도록 교육과 온보딩 체계를 정리했습니다.",
-      "tasks": [
-        "영업 지원 자료 5종 기획·제작",
-        "영업 인력 50명 대상 제품 및 세일즈 교육",
-        "영업 온보딩 SOP 구축",
-        "제품 설명 방식 표준화"
-      ],
-      "outputs": [
-        "영업 교육 자료",
-        "제품 설명 가이드",
-        "온보딩 SOP"
-      ]
+      "title": "Sales Enablement",
+      "summary": "영업 지원 자료 5종 제작, 제품·세일즈 교육, 온보딩 SOP 구축"
     }
   ],
   "deliverables": [
@@ -362,15 +309,16 @@ const commercialProject = {
       "type": "환자 커뮤니케이션",
       "src": null,
       "file": "assets/need-marketing/patient-communications.webp",
-      "reconstructed": false
+      "reconstructed": false,
+      "serviceReferral": false
     }
   ],
   "labels": {
-    "overview": "01. Overview | 프로젝트 개요",
-    "contributions": "02. Key Contributions | 주요 기여",
-    "strategy": "03. Strategy & Execution | 전략 및 실행",
-    "deliverables": "04. Selected Deliverables | 주요 산출물",
-    "takeaways": "05. Key Takeaways | 경험을 통해 얻은 인사이트",
+    "overview": "Overview",
+    "contributions": "Key Contributions",
+    "strategy": "Strategy & Execution",
+    "deliverables": "Deliverables",
+    "takeaways": "Key Takeaways",
     "outputs": "관련 산출물",
     "events": "주요 참여 학술대회",
     "placeholder": "이미지 준비 중",
@@ -378,16 +326,9 @@ const commercialProject = {
     "close": "닫기",
     "reconstructed": "Reconstructed Sample"
   },
-  "workflow": [
-    "타깃 정의",
-    "메시지 기획",
-    "소개·시연",
-    "현장 실행",
-    "영업 지원"
-  ],
   "takeaways": [
-    "제품의 경쟁력은 기능과 기술적 완성도뿐 아니라, 고객의 니즈를 정확히 이해하고 제품의 가치를 적절한 방식으로 전달하는 과정에서도 만들어진다는 것을 배웠습니다.",
-    "의료진과의 직접적인 커뮤니케이션 경험은 이후 사용자 요구사항을 정의하고 제품을 기획하는 데 중요한 기반이 되었습니다."
+    "의료진을 직접 만나 제품을 소개하고 현장의 이야기를 들으며, 좋은 제품을 만드는 것과 그 제품이 고객에게 선택받는 것은 서로 다른 문제라는 것을 배웠습니다.",
+    "고객마다 제품을 필요로 하는 이유와 도입을 결정하는 기준이 다르다는 점을 경험했고, 이는 이후 제품을 기획할 때 사용자의 요구뿐 아니라 제품의 도입 가능성과 시장 경쟁력을 함께 고려하는 계기가 되었습니다."
   ],
   "thumbnail": {
     "src": null,
