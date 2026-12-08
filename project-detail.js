@@ -61,7 +61,8 @@ function createProjectLightbox(root) {
   const close = projectNode('button', 'button', '닫기'); close.type = 'button';
   const image = projectNode('img');
   const caption = projectNode('p');
-  dialog.append(close, image, caption);
+  const imageFrame = projectNode('div', 'lightbox-image-frame'); imageFrame.append(image);
+  dialog.append(close, imageFrame, caption);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -71,6 +72,7 @@ function createProjectLightbox(root) {
   root.append(dialog);
   return {
     show(item) {
+      imageFrame.classList.toggle('is-rotated', Boolean(item.rotateForDisplay));
       image.src = item.src; image.alt = item.alt || item.title;
       caption.textContent = item.caption || item.description || item.title;
       dialog.showModal();
@@ -89,6 +91,7 @@ function renderProjectFigure(parent, item, lightbox, gallery = false) {
   const button = projectNode('button', 'project-image-button'); button.type = 'button';
   button.setAttribute('aria-label', item.title + ' 이미지 확대');
   const image = projectNode('img'); image.src = item.src; image.alt = item.alt || item.title; image.loading = 'lazy';
+  if (item.rotateForDisplay) button.classList.add('is-rotated');
   button.append(image); button.addEventListener('click', () => lightbox.show(item));
   viewport.append(button); figure.append(viewport);
   const caption = projectNode('figcaption');
@@ -100,7 +103,8 @@ function renderProjectFigure(parent, item, lightbox, gallery = false) {
   const original = projectNode('a','figure-enlarge','이미지 크게 보기 ↗');
   original.href = item.src; original.target = '_blank'; original.rel = 'noopener';
   original.setAttribute('aria-label',item.title+' 원본 이미지 크게 보기 (새 탭)');
-  caption.append(original); figure.append(caption);
+  if (!gallery) caption.append(original);
+  figure.append(caption);
   if (item.wide && !gallery) figure.append(projectNode('p','figure-hint','이미지를 좌우로 밀어 전체 흐름을 볼 수 있어요.'));
   parent.append(figure);
 }
@@ -195,6 +199,18 @@ function renderPortfolioProject(root, page) {
       (data.paragraphs || []).forEach(text => section.append(el('p','',text)));
       (data.blocks || []).forEach(block => { section.append(el('h3','',block.title),el('p','',block.text)); (block.figures || []).forEach(item => renderProjectFigure(section,item,lightbox)); });
       (data.figures || []).filter(Boolean).forEach(item => renderProjectFigure(section,item,lightbox));
+      if (data.feedback?.length) {
+        const feedback = el('div','project-user-feedback');
+        feedback.append(el('p','feedback-eyebrow','User Feedback'),el('h3','feedback-heading','환자들이 경험한 변화'));
+        const cards=el('div','feedback-grid');
+        data.feedback.forEach(item => {
+          const card = el('article','feedback-card');
+          card.append(el('h4','feedback-value',item.value),el('p','feedback-insight',item.insight),el('p','feedback-attribution',item.attribution));
+          cards.append(card);
+        });
+        feedback.append(cards,el('p','feedback-note','기존 사용자 피드백을 익명화해 정리한 인사이트입니다. 직접 인용이 아닙니다.'));
+        section.append(feedback);
+      }
     }
     content.append(section);
     if (data.key === 'highlights' && sections.length >= 6) {

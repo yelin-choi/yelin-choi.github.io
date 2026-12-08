@@ -292,6 +292,7 @@ const commercialProject = {
       "description": "학회 연구 소개 자료 사진입니다.",
       "type": "학술·전시",
       "src": "assets/need-marketing/research-poster.png",
+      "rotateForDisplay": true,
       "file": "assets/need-marketing/congress-exhibition.webp",
       "reconstructed": false,
       "alt": "NEED와 SNUH 명칭이 표기된 의무기록 요약 연구 소개 자료 사진"

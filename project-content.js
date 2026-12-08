@@ -51,8 +51,22 @@ const projectPages = (() => {
       [
         section('problem','The Problem',[s2[0][1]]),
         section('decisions','Key Decisions',[s2[1][1]]),
-        section('implementation','Implementation & Validation',[s2[2][1]],figures(2)),
-        section('outcomes','Outcomes',[s2[3][1]])
+        { ...section('implementation','Implementation & Validation',[s2[2][1]]), blocks:[
+          {title:'Screen Design',text:'PDF MVP의 사용자 피드백을 바탕으로 홈 → 치료 타임라인 → 치료 경과 상세로 이어지는 인앱 화면을 설계했습니다. 연도별·유형별 기록 탐색, 날짜별 쉬운 말 요약, 의학 용어 풀이를 연결하고 Vercel에서 프로토타입을 제작한 뒤 Figma에서 디자이너와 UI를 확정해 개발팀에 전달했습니다.',figures:[
+            {src:'assets/patient-summary/screen-spec.png',title:'Screen Design',alt:'홈, 치료 타임라인, 치료 경과 상세와 용어 풀이 화면 및 기능 정의',caption:'S-01 홈·S-02 치료 타임라인은 NEED에서 제작한 실제 프로토타입이며, S-03은 PDF 요약본 내용을 같은 디자인으로 재구성한 화면입니다.',wide:true}
+          ]},
+          {title:'Screen Specifications',text:'홈·치료 타임라인·치료 기록 상세·의학용어 사전의 요구사항 ID와 동작, 예외 상태를 화면 단위로 정의했습니다. 요약 생성 전 준비 상태, 기록이 없을 때의 자료 등록 안내, 일정이 없을 때 카드 숨김을 명시하고, 진단·처방 판단 표현 없이 기록된 사실만 요약하도록 정책을 정리했습니다.',figures:[
+            {src:'assets/patient-summary/screen-spec-detail.png',title:'Screen Specifications',alt:'네 개 화면의 스크롤 전체 구성과 요구사항, 동작, 예외 상태를 정리한 화면설계서',caption:'PRD 요구사항을 바탕으로 포트폴리오용으로 재구성한 화면설계서 예시입니다. 가상 데이터를 사용했습니다.',reconstructed:true,wide:true}
+          ]},
+          {title:'Output & Prototype',text:'맞춤형 PDF 요약본에서 인앱 프로토타입으로 확장했습니다.',figures:[
+            {src:'assets/patient-summary/outputs-prototype.png',title:'Output & Prototype',alt:'PDF 요약본 1.0과 홈·치료 타임라인 인앱 프로토타입',caption:'기존 포트폴리오에 수록된 PDF 요약본과 Vercel AI 인앱 프로토타입 화면입니다.'}
+          ]}
+        ] },
+        { ...section('outcomes','Outcomes',[s2[3][1]]), feedback:[
+          {value:'의료정보 이해',insight:'요약본을 통해 검사 결과의 의미를 이해하는 데 도움을 받았습니다.',attribution:'사용자 인사이트 요약'},
+          {value:'서비스 필요성',insight:'암 환자에게 필요한 서비스라는 의견을 전했습니다.',attribution:'사용자 인사이트 요약'},
+          {value:'가족과의 소통',insight:'요약된 치료 기록을 가족과 함께 보며 치료 상황을 이야기할 수 있었습니다.',attribution:'사용자 인사이트 요약'}
+        ] }
       ],
       ['환자에게 필요한 요약은 의료정보를 정확히 정리하는 것에 더해, 이해하고 가족에게 설명할 수 있는 언어와 형식을 갖춰야 했습니다. PDF 요약본을 제공하고 사용자 피드백을 인앱 프로토타입에 반영한 과정은 작은 형태로 효용을 확인하며 제품을 발전시키는 경험이 되었습니다.']),
     3: page(3, 'operations', projects[2][3],
