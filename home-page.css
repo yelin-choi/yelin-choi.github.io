@@ -8,6 +8,8 @@
 .home-page>.how-i-work{background:transparent;border:0;border-radius:0;box-shadow:none;margin-top:var(--home-section-gap)!important;padding:0!important}
 .home-page .how-i-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
 .home-page .how-i-work .how-i-work-item{padding:0;border:0;background:transparent;box-shadow:none}
+.home-page .how-i-work-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:14px;border-radius:10px;background:var(--muted);color:var(--brand)}
+.home-page .how-i-work-icon svg{display:block;width:24px;height:24px}
 .home-page .how-i-work .how-i-work-item h3{font-size:20px;font-weight:600;line-height:1.5;margin:0 0 10px}
 .home-page .how-i-work .how-i-work-item p{font-size:16px;line-height:1.7;margin:0}
 .home-page>.contact.contact-redesign.contact-cards{margin:var(--home-section-gap) 0 0;padding:0 0 80px;gap:40px;align-items:start;background:transparent}

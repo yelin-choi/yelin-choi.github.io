@@ -1,3 +1,7 @@
+.site-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.site-header>.brand{justify-self:start}
+.site-header>nav{justify-self:center}
+.site-header>.language-switcher{justify-self:end}
 .language-switcher{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:12px;line-height:1.5}
 .site-header .language-switcher a{font-size:12px;padding:4px 0;color:var(--text-secondary)}
 .site-header .language-switcher a[aria-current=page]{color:var(--brand);font-weight:600}
@@ -9,4 +13,4 @@ html[lang=en] #clinical-portfolio .clinical-studies thead th{white-space:normal}
 html[lang=en] #clinical-portfolio .clinical-studies thead th:nth-child(1){width:18.5%}
 html[lang=en] #clinical-portfolio .clinical-studies thead th:nth-child(2){width:14%}
 html[lang=en] #clinical-portfolio .clinical-study-panel dd{overflow-wrap:anywhere}
-@media(max-width:600px){.site-header{flex-direction:row;flex-wrap:wrap;align-items:center;row-gap:12px}.site-header>.brand{order:0}.site-header>.language-switcher{order:1;margin-left:auto}.site-header>nav{order:2;flex-basis:100%;gap:16px}}
+@media(max-width:600px){.site-header{grid-template-columns:1fr auto;grid-template-areas:"brand language" "menu menu";row-gap:12px}.site-header>.brand{grid-area:brand}.site-header>.language-switcher{grid-area:language}.site-header>nav{grid-area:menu;gap:16px;justify-content:center}}

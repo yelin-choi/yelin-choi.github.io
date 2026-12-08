@@ -109,7 +109,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   if (!href || href.startsWith('#')) return;
   const target = new URL(href, location.href);
   if (target.origin === location.origin && target.pathname.endsWith('.html')) {
-    target.searchParams.set('v', '20261208-bilingual');
+    target.searchParams.set('v', '20261208-icons-nav');
     link.setAttribute('href', portfolioRoute(target.href));
   }
 });
