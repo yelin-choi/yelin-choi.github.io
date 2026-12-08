@@ -1,3 +1,64 @@
+function renderTransferCase(root, project) {
+  root.classList.add('transfer-case');
+  const el = (tag, cls, text) => { const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n; };
+  const intro=el('div','case-overview');
+  [['핵심 기여','골든노트 정의 · Agent 구성 · 파일럿 운영'],['담당 범위',project[5]]].forEach(([label,value])=>{const block=el('div','');block.append(el('h2','',label),el('p','',value));intro.append(block);});
+  root.append(intro);
+  const metrics=el('ul','detail-metrics');projectDetails[1].summary.forEach(t=>metrics.append(el('li','',t)));root.append(metrics);
+  const nav=el('nav','case-nav');nav.setAttribute('aria-label','프로젝트 목차');
+  const names=['해결해야 했던 문제','내가 내린 판단','구현과 검증','결과와 배운 점'];
+  names.forEach((name,i)=>{const a=el('a','',`0${i+1} ${name}`);a.href='#case-'+(i+1);nav.append(a);});root.append(nav);
+  const sections=projectDetails[1].sections;
+  const figure=(data,parent)=>{const f=el('figure','project-figure');const viewport=el('div','figure-viewport');if(data.wide){viewport.classList.add('figure-wide');viewport.tabIndex=0;viewport.setAttribute('role','region');viewport.setAttribute('aria-label',data.title+'，좌우 스크롤');}const img=el('img','');img.src=data.src;img.alt=data.alt;img.loading='lazy';viewport.append(img);const caption=el('figcaption','',data.caption);const a=el('a','figure-enlarge','이미지 크게 보기 ↗');a.href=data.src;a.target='_blank';a.rel='noopener';f.append(viewport,caption,a);parent.append(f);};
+  const figures=projectFigures[1]||[];
+  names.forEach((name,i)=>{const section=el('section','detail-section case-section');section.id='case-'+(i+1);section.append(el('p','case-number',`0${i+1}`),el('h2','',name));
+    const entries=[[sections[0]],[sections[1],sections[2]],[sections[3]],[sections[4]]][i];
+    entries.forEach(([title,text])=>{if(entries.length>1)section.append(el('h3','',title));section.append(el('p','',text));});
+    if(i===0&&figures[0])figure(figures[0],section);
+    if(i===1&&figures[1])figure(figures[1],section);
+    if(i===2&&figures[2])figure(figures[2],section);
+    root.append(section);
+  });
+  const related=el('a','case-related','관련 프로젝트 · 환자 맞춤형 AI 의무기록 요약 서비스 →');related.href='project.html?id=2';root.append(related);
+}
+
+function renderClinicalResearch(root, content) {
+  root.classList.add('clinical-detail');
+  const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text) node.textContent = text; return node; };
+  const section = key => { const node = el('section', 'detail-section'); node.id = 'clinical-' + key; node.append(el('h2', '', content.labels[key])); root.append(node); return node; };
+  const list = (items, cls = '') => { const ul = el('ul', cls); items.forEach(text => ul.append(el('li', '', text))); return ul; };
+  const safeLink = url => { try { return new URL(url).protocol === 'https:'; } catch { return false; } };
+  root.append(el('p', 'clinical-english-title', content.englishTitle));
+  const overview = section('overview'); overview.append(el('p', '', content.overview));
+  const facts = el('dl', 'clinical-facts'); content.facts.forEach(([key,value]) => { const group = el('div'); group.append(el('dt', '', key),el('dd', '', value));facts.append(group); }); overview.append(facts);
+  const glance = section('glance'); const metrics = el('ul', 'detail-metrics clinical-metrics'); content.metrics.forEach(([value,label]) => { const item = el('li'); item.append(el('strong','',value),el('span','',label)); metrics.append(item); }); glance.append(metrics);
+  const portfolio = section('portfolio'); const table = el('table', 'clinical-studies'); table.append(el('caption','',content.labels.tableCaption));
+  const showReferences = content.studies.some(study => study.referenceUrl && safeLink(study.referenceUrl));
+  const headers = content.labels.columns.slice(0,showReferences ? 7 : 6); const thead = el('thead'); const hr = el('tr'); headers.forEach(label => { const th = el('th','',label); th.scope = 'col'; hr.append(th); }); thead.append(hr); table.append(thead);
+  const tbody = el('tbody');
+  content.studies.forEach((study,index) => {
+    const row = el('tr', 'clinical-study-row'); const name = el('th');name.scope='row';
+    const toggle = el('button', 'clinical-study-toggle', study.studyName); toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','study-detail-'+index);
+    const toggleText = el('span', '',content.labels.expand+' +'); toggle.append(toggleText);name.append(toggle);row.append(name);
+    const typePhase = study.studyName === 'KISQALI PMS' ? '국내 시판 후 조사 (PMS)' : [study.phase,study.studyType].filter(Boolean).join(' · ');
+    const markerText = [study.biomarkers.join(', '),study.diagnosticTechnology,study.molecularSubtype].filter(Boolean).join(' · ');
+    [typePhase, study.patientPopulation, study.investigationalTreatment, markerText, study.sponsor].forEach((value,i) => { const td=el('td','',value);td.dataset.label=headers[i+1];if(!value)td.classList.add('clinical-empty-cell');row.append(td); });
+    if(showReferences) { const td=el('td');td.dataset.label=headers[6]; if(study.referenceUrl && safeLink(study.referenceUrl)){const a=el('a','',content.labels.reference);a.href=study.referenceUrl;a.target='_blank';a.rel='noopener noreferrer';td.append(a);}else td.classList.add('clinical-empty-cell');row.append(td); }
+    const expanded=el('tr','clinical-study-expanded');expanded.id='study-detail-'+index;expanded.hidden=true;
+    const cell=el('td');cell.colSpan=headers.length; const panel=el('div','clinical-study-panel');const dl=el('dl','clinical-study-facts');
+    const values=[['fullTitle',study.fullStudyTitle],['objective',study.studyObjective],['treatment',study.investigationalTreatment],['comparator',study.comparator],['modality',study.therapeuticModality.join(' · ')],['biomarkers',study.biomarkers.join(' · ')],['targets',study.therapeuticTargets.join(' · ')],['technology',study.diagnosticTechnology],['subtype',study.molecularSubtype],['scope',study.studyScope],['group',study.researchGroup]];
+    values.forEach(([key,value])=> {if(!value)return;const group=el('div');group.append(el('dt','',content.labels[key]),el('dd','',value));dl.append(group);});panel.append(dl);
+    if(content.notes[study.studyName])panel.append(el('p','clinical-study-note',content.notes[study.studyName]));
+    const publications=study.publications.filter(item=>item.title && safeLink(item.url));
+    if(publications.length){panel.append(el('h3','',content.labels.publications));const ul=el('ul');publications.forEach(item=>{const li=el('li');const a=el('a','',item.title);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li);});panel.append(ul);}
+    cell.append(panel);expanded.append(cell);toggle.addEventListener('click',()=>{expanded.hidden=!expanded.hidden;toggle.setAttribute('aria-expanded',String(!expanded.hidden));toggleText.textContent=expanded.hidden?content.labels.expand+' +':content.labels.collapse+' −';});tbody.append(row,expanded);
+  });
+  table.append(tbody);portfolio.append(table);
+  const responsibilities=section('responsibilities');const steps=el('ol','clinical-responsibilities');content.responsibilities.forEach(([title,items])=>{const li=el('li');li.append(el('h3','',title),list(items));steps.append(li);});responsibilities.append(steps);
+  const knowledge=section('knowledge');knowledge.append(el('p','clinical-knowledge-intro',content.knowledgeIntro));const domains=el('div','clinical-domains');content.knowledge.forEach(([title,tags,description])=>{const article=el('article');article.append(el('h3','',title),list(tags,'clinical-tags'),el('p','',description));domains.append(article);});knowledge.append(domains);
+  const takeaways=section('takeaways');content.takeaways.forEach(text=>takeaways.append(el('p','',text)));
+}
+
 function renderCommercialProject(root, content) {
   root.classList.add('commercial-detail');
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; };
@@ -50,7 +111,7 @@ function renderCommercialProject(root, content) {
 }
 
 const grid = document.querySelector('#project-grid');
-const categories = ['전체', 'AI 제품 기획', '운영 전략', '영업·마케팅'];
+const categories = ['전체', ...new Set(projects.map(project => project[0]))];
 function card(project, index) {
   const [category, period, title, description, result] = project;
   const article = document.createElement('article');
@@ -58,7 +119,15 @@ function card(project, index) {
   article.dataset.category = category;
   const visual = document.createElement('div');
   visual.className = 'project-visual';
-  if (index === 3 && commercialProject.thumbnail.src) {
+  if (index === 5) {
+    visual.classList.add('clinical-thumbnail');
+    const eyebrow = document.createElement('span'); eyebrow.textContent = clinicalResearch.thumbnailTitle;
+    const title = document.createElement('strong'); title.textContent = '유방암 임상연구 8건';
+    const counts = document.createElement('ul'); counts.className = 'clinical-thumbnail-counts';
+    ['글로벌 Phase III 연구 3건', '연구자 주도 연구 4건', '시판 후 조사 1건'].forEach(text => {const li=document.createElement('li');li.textContent=text;counts.append(li);});
+    const keywords = document.createElement('small');keywords.textContent=clinicalResearch.keywords.join(' · ');
+    visual.append(eyebrow,title,counts,keywords);
+  } else if (index === 3 && commercialProject.thumbnail.src) {
     const image = document.createElement('img'); image.src = commercialProject.thumbnail.src; image.alt = commercialProject.thumbnail.alt; visual.append(image);
   } else {
     visual.innerHTML = index === 3 ? '<span>제품 마케팅 · 현장 활동</span><small>산출물 이미지 준비 중</small>' : '<span>실제 산출물 업로드</span><small>공개 가능한 자료만 사용합니다.</small>';
@@ -66,14 +135,54 @@ function card(project, index) {
   article.append(visual);
   for (const [className, text, tag] of [['category', category, 'p'], ['period', period, 'p'], ['', title, 'h3'], ['description', description, 'p'], ['result', result, 'p']]) {
     const el = document.createElement(tag); el.className = className; el.textContent = text; article.append(el);
-    if (index === 3 && tag === 'h3') { const english = document.createElement('p'); english.className = 'commercial-card-english'; english.textContent = commercialProject.englishTitle; article.append(english); }
+    if (index === 5 && className === 'period') { const role = document.createElement('p'); role.className = 'period'; role.textContent = 'Clinical Research Coordinator (CRC)'; article.append(role); }
+    if ((index === 3 || index === 5) && tag === 'h3') { const english = document.createElement('p'); english.className = 'commercial-card-english'; english.textContent = index === 5 ? clinicalResearch.englishTitle : commercialProject.englishTitle; article.append(english); }
   }
   const link = document.createElement('a');
   link.className = 'detail-link'; link.href = `project.html?id=${index + 1}`;
   link.textContent = '자세히 보기 →'; link.setAttribute('aria-label', `${title} 자세히 보기`);
   article.append(link); return article;
 }
-if (grid) projects.forEach((project, index) => grid.append(card(project, index)));
+// Work uses a compact, single-link card; Home keeps its existing presentation.
+function workCard(project, index) {
+  const [category, period, title, description, result] = project;
+  const card = document.createElement('a');
+  card.className = 'project-card work-project-card';
+  card.dataset.category = category;
+  card.href = `project.html?id=${index + 1}`;
+  const add = (tag, cls, text, parent = card) => {
+    const node = document.createElement(tag); node.className = cls; node.textContent = text; parent.append(node); return node;
+  };
+  const visual = add('div', 'project-visual work-thumbnail', '');
+  visual.setAttribute('aria-hidden', 'true');
+  if (index === 3 && commercialProject.thumbnail.src) {
+    const image = document.createElement('img'); image.src = commercialProject.thumbnail.src; image.alt = ''; image.loading = 'lazy'; visual.append(image);
+  } else {
+    add('span', 'work-thumbnail-label', category, visual);
+    const thumbnailCopy = [
+      ['60–90분 → 5–10분', '의무기록 검토 시간'],
+      ['의료정보 → 환자의 언어', '환자 맞춤형 의무기록 요약'],
+      ['40% → 60%', '서비스 등록률'],
+      ['의료진과 제품을 연결', 'HCP Engagement & Product Marketing'],
+      ['30분 → 5분', '상담 피드백 작성 시간'],
+      ['8 Studies', '유방암 임상연구 운영']
+    ][index];
+    add('strong', 'work-thumbnail-title', thumbnailCopy[0], visual);
+    add('span', 'work-thumbnail-caption', thumbnailCopy[1], visual);
+  }
+  add('p', 'work-card-meta', `${period.split(' · ')[0]} · ${category}`);
+  add('h2', 'work-card-title', title);
+  add('p', 'work-card-summary', result || description);
+  add('span', 'detail-link', '자세히 보기 →');
+  return card;
+}
+if (grid) {
+  const featured = grid.dataset.featured?.split(',').map(Number);
+  if (featured) grid.classList.add('featured-project-grid');
+  projects.forEach((project, index) => {
+    if (!featured || featured.includes(index + 1)) grid.append(workCard(project, index));
+  });
+}
 const filters = document.querySelector('.filters');
 if (filters) {
   function selectCategory(category) {
@@ -99,8 +208,12 @@ if (detail) {
     for (const [tag, className, text] of [['p','eyebrow',project[0]],['h1','',project[2]],['p','period',project[1]],['p','detail-lead',project[3]]]) {
       const el = document.createElement(tag); el.className = className; el.textContent = text; detail.append(el);
     }
-    if (id === 4) {
+    if (id === 1) {
+      renderTransferCase(detail, project);
+    } else if (id === 4) {
       renderCommercialProject(detail, commercialProject);
+    } else if (id === 6) {
+      renderClinicalResearch(detail, clinicalResearch);
     } else {
     const detailData = projectDetails[id];
     if (detailData) {
