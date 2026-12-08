@@ -25,11 +25,11 @@ const projects = [
   ],
   [
     "영업·마케팅",
-    "NEED",
-    "의료기관 B2B 영업 및 제품 마케팅",
-    "의료기관의 요구를 제품 가치와 연결하는 커뮤니케이션.",
-    "제품 소개와 병원 협력 논의, 영업 및 학회 지원에 참여.",
-    "2·3차 병원과 의료진을 대상으로 제품을 소개하고, 도입 협력과 자문·파트너십을 논의했습니다."
+    "NEED · 2023.06 – 2026.01",
+    "의료진 대상 제품 마케팅 및 세일즈",
+    "의료진 세분화부터 제품 메시지 기획, 고객 접점에서의 세일즈 실행까지.",
+    "의료진 미팅 120회+ · 마케팅 콘텐츠 10종+ · 영업 인력 50명 교육",
+    "Product Operations Manager로 근무하며 의료진 세분화, 제품 메시지와 콘텐츠 기획, 의료진 커뮤니케이션, 세일즈 실행 및 영업 지원을 수행했습니다."
   ],
   [
     "AI 제품 기획",
@@ -176,3 +176,214 @@ Object.assign(projectDetails, {
 
 projectFigures[3] = [{title:'상담 서비스 운영 흐름',src:'assets/consultation-user-flow.png',alt:'신규 사용자 활성화 및 간호사 상담 서비스 운영 흐름',caption:'상담 서비스의 사용자 흐름과 운영 체계입니다.',wide:true}];
 projectFigures[5] = [{title:'상담 QA 리포트',src:'assets/consultation-qa-report.png',alt:'AI Agent를 활용한 상담 품질관리 리포트',caption:'상담 요약·개선점·카테고리 분류 피드백을 구조화한 리포트입니다.'}];
+
+// Locale-specific content; the renderer does not contain project copy.
+const commercialProject = {
+  "locale": "ko",
+  "englishTitle": "HCP Engagement & Product Marketing",
+  "overview": "암 환자를 위한 디지털 헬스케어 서비스의 의료진 접점을 확대하기 위해 암종·진료과별 타깃을 정의하고, 제품 메시지 기획부터 마케팅 콘텐츠 제작, 서비스 소개 및 시연, 영업 인력 교육까지 수행했습니다.",
+  "context": "NEED는 B2B2C 서비스이며, 의료진은 서비스 연계 및 도입 과정의 주요 이해관계자였습니다. Product Operations Manager로 근무하며 수행한 Commercial & Marketing 업무입니다.",
+  "facts": [
+    [
+      "Company",
+      "NEED"
+    ],
+    [
+      "Role",
+      "Product Operations Manager"
+    ],
+    [
+      "Domain",
+      "Digital Healthcare / Oncology"
+    ],
+    [
+      "Scope",
+      "HCP Engagement, Product Marketing, Sales Enablement"
+    ]
+  ],
+  "metrics": [
+    [
+      "120회+",
+      "전공의·전문의 대상 미팅"
+    ],
+    [
+      "10종+",
+      "의료진 대상 마케팅 콘텐츠 기획·제작"
+    ],
+    [
+      "50명",
+      "영업 인력 대상 제품·세일즈 교육"
+    ],
+    [
+      "4회+",
+      "국내 주요 학술대회 참여"
+    ]
+  ],
+  "metricNote": "제품 기획·자문·협업 논의를 포함한 미팅과 콘텐츠 제작·교육·학회 참여의 수행 규모입니다.",
+  "strategy": [
+    {
+      "title": "A. 의료진 세분화 및 타깃 선정",
+      "summary": "서비스 수요와 관계 단계에 따라 의료진 접점의 우선순위를 정했습니다.",
+      "tasks": [
+        "암종·진료과별 서비스 수요 분석",
+        "우선 접근 대상 의료진 정의",
+        "잠재 협업 의료진부터 핵심 파트너까지 관계 단계별 접근 전략 설계"
+      ],
+      "outputs": [
+        "의료진 세분화 매트릭스",
+        "Engagement 전략 도식"
+      ]
+    },
+    {
+      "title": "B. 제품 메시지 및 마케팅 콘텐츠 기획",
+      "summary": "타깃별 요구에 맞춰 제품의 가치를 설명하는 메시지와 자료를 만들었습니다.",
+      "tasks": [
+        "타깃별 제품 핵심 메시지 정의",
+        "교수진 대상 회사 및 제품 소개 자료 제작",
+        "의료진 대상 제품 브로슈어 제작",
+        "이메일 캠페인 콘텐츠 및 디자인 기획",
+        "NCCN·ESMO 임상진료지침 기반 의료 콘텐츠 검수"
+      ],
+      "outputs": [
+        "제품 소개서",
+        "브로슈어",
+        "이메일 캠페인"
+      ]
+    },
+    {
+      "title": "C. 의료진 커뮤니케이션 및 세일즈",
+      "summary": "현장의 요구를 듣고 제품을 설명하며, 서비스 도입과 협력 가능성을 논의했습니다.",
+      "tasks": [
+        "전공의·전문의 대상 제품 소개 및 시연",
+        "의료진 대상 직접 세일즈",
+        "병원 단위 서비스 도입 제안 및 협력 논의",
+        "제품 기획·자문·협업·세일즈를 포함한 의료진 미팅 120회 이상 수행"
+      ],
+      "outputs": [
+        "제품 소개·시연 자료",
+        "서비스 도입 제안 자료"
+      ]
+    },
+    {
+      "title": "D. 학술대회 및 전시 마케팅",
+      "summary": "학술대회 현장에서 콘텐츠와 제품 시연을 통해 의료진 접점을 넓혔습니다.",
+      "tasks": [
+        "학회 전시용 브로슈어·포스터 콘텐츠 제작",
+        "전시 부스 운영 지원",
+        "의료진 대상 서비스 소개 및 시연",
+        "학술 세션 현장 운영 지원"
+      ],
+      "events": [
+        "GBCC 2024",
+        "한국유방암학회 2023 추계학술대회",
+        "Best of WCLC 2023",
+        "기타 학술대회"
+      ],
+      "outputs": [
+        "학회 부스 사진",
+        "전시 자료",
+        "현장 활동 사진"
+      ]
+    },
+    {
+      "title": "E. Sales Enablement | 영업 지원 및 교육",
+      "summary": "영업 인력이 일관되게 제품을 설명하도록 교육과 온보딩 체계를 정리했습니다.",
+      "tasks": [
+        "영업 지원 자료 5종 기획·제작",
+        "영업 인력 50명 대상 제품 및 세일즈 교육",
+        "영업 온보딩 SOP 구축",
+        "제품 설명 방식 표준화"
+      ],
+      "outputs": [
+        "영업 교육 자료",
+        "제품 설명 가이드",
+        "온보딩 SOP"
+      ]
+    }
+  ],
+  "deliverables": [
+    {
+      "key": "hcp-segmentation",
+      "title": "의료진 세분화 및 Engagement 전략 도식",
+      "description": "암종·진료과별 타깃과 관계 단계별 접근 전략을 정리한 자료.",
+      "type": "전략 도식",
+      "src": null,
+      "file": "assets/need-marketing/hcp-segmentation.webp",
+      "reconstructed": false
+    },
+    {
+      "key": "hcp-brochure",
+      "title": "의료진 대상 제품 브로슈어",
+      "description": "의료진의 요구에 맞춰 제품의 핵심 가치와 활용 방식을 전달한 자료.",
+      "type": "제품 마케팅",
+      "src": null,
+      "file": "assets/need-marketing/hcp-brochure.webp",
+      "reconstructed": false
+    },
+    {
+      "key": "medical-congress",
+      "title": "학술대회 현장 사진",
+      "description": "학회 부스 운영, 서비스 소개와 현장 활동 기록.",
+      "type": "현장 사진",
+      "src": null,
+      "file": "assets/need-marketing/medical-congress.webp",
+      "reconstructed": false
+    },
+    {
+      "key": "congress-exhibition",
+      "title": "학회 전시 자료",
+      "description": "학술대회에서 활용한 브로슈어·포스터 등 전시 콘텐츠.",
+      "type": "학술·전시",
+      "src": null,
+      "file": "assets/need-marketing/congress-exhibition.webp",
+      "reconstructed": false
+    },
+    {
+      "key": "sales-enablement",
+      "title": "영업 교육 자료",
+      "description": "제품·세일즈 교육과 제품 설명 방식 표준화를 위한 자료.",
+      "type": "영업 지원·교육",
+      "src": null,
+      "file": "assets/need-marketing/sales-enablement.webp",
+      "reconstructed": false
+    },
+    {
+      "key": "patient-communications",
+      "title": "환자 대상 서비스 소개 인포그래픽 및 카드뉴스",
+      "description": "환자의 눈높이에서 서비스의 필요성과 혜택을 전달한 콘텐츠.",
+      "type": "환자 커뮤니케이션",
+      "src": null,
+      "file": "assets/need-marketing/patient-communications.webp",
+      "reconstructed": false
+    }
+  ],
+  "labels": {
+    "overview": "01. Overview | 프로젝트 개요",
+    "contributions": "02. Key Contributions | 주요 기여",
+    "strategy": "03. Strategy & Execution | 전략 및 실행",
+    "deliverables": "04. Selected Deliverables | 주요 산출물",
+    "takeaways": "05. Key Takeaways | 경험을 통해 얻은 인사이트",
+    "outputs": "관련 산출물",
+    "events": "주요 참여 학술대회",
+    "placeholder": "이미지 준비 중",
+    "enlarge": "이미지 확대 보기",
+    "close": "닫기",
+    "reconstructed": "Reconstructed Sample"
+  },
+  "workflow": [
+    "타깃 정의",
+    "메시지 기획",
+    "소개·시연",
+    "현장 실행",
+    "영업 지원"
+  ],
+  "takeaways": [
+    "제품의 경쟁력은 기능과 기술적 완성도뿐 아니라, 고객의 니즈를 정확히 이해하고 제품의 가치를 적절한 방식으로 전달하는 과정에서도 만들어진다는 것을 배웠습니다.",
+    "의료진과의 직접적인 커뮤니케이션 경험은 이후 사용자 요구사항을 정의하고 제품을 기획하는 데 중요한 기반이 되었습니다."
+  ],
+  "thumbnail": {
+    "src": null,
+    "file": "assets/need-marketing/thumbnail.webp",
+    "alt": "의료진 대상 제품 마케팅 및 세일즈 프로젝트 산출물"
+  }
+};

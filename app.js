@@ -1,3 +1,54 @@
+function renderCommercialProject(root, content) {
+  root.classList.add('commercial-detail');
+  const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; };
+  const section = (key) => { const node = el('section', 'detail-section'); node.id = 'commercial-' + key; node.append(el('h2', '', content.labels[key])); root.append(node); return node; };
+  const list = (items, className = '') => { const ul = el('ul', className); items.forEach(text => ul.append(el('li', '', text))); return ul; };
+  root.append(el('p', 'commercial-english-title', content.englishTitle));
+  const overview = section('overview');
+  overview.append(el('p', '', content.overview), el('p', 'commercial-context', content.context));
+  const facts = el('dl', 'commercial-facts');
+  content.facts.forEach(([name, value]) => { const group = el('div'); group.append(el('dt', '', name), el('dd', '', value)); facts.append(group); });
+  overview.append(facts);
+  const contributions = section('contributions');
+  const metrics = el('ul', 'detail-metrics commercial-metrics');
+  content.metrics.forEach(([value, label]) => { const item = el('li'); item.append(el('strong', '', value), el('span', '', label)); metrics.append(item); });
+  contributions.append(metrics, el('p', 'commercial-metric-note', content.metricNote));
+  const strategy = section('strategy');
+  const flow = el('ol', 'commercial-workflow'); content.workflow.forEach(text => flow.append(el('li', '', text))); strategy.append(flow);
+  const areas = el('div', 'commercial-areas');
+  content.strategy.forEach(area => {
+    const article = el('article', 'commercial-area');
+    article.append(el('h3', '', area.title), el('p', '', area.summary), list(area.tasks, 'commercial-tasks'));
+    if (area.events) article.append(el('h4', '', content.labels.events), list(area.events, 'commercial-events'));
+    article.append(el('p', 'commercial-outputs', content.labels.outputs + ' · ' + area.outputs.join(' / '))); areas.append(article);
+  });
+  strategy.append(areas);
+  const deliverables = section('deliverables');
+  const gallery = el('div', 'commercial-gallery');
+  // src stays null until the corresponding asset is cleared for public use.
+  const dialog = el('dialog', 'commercial-lightbox');
+  const close = el('button', 'button', content.labels.close); close.type = 'button';
+  const enlargedImage = el('img'); const enlargedCaption = el('p');
+  dialog.setAttribute('aria-label', content.labels.enlarge); dialog.append(close, enlargedImage, enlargedCaption);
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
+  content.deliverables.forEach(item => {
+    const figure = el('figure', 'commercial-deliverable');
+    if (item.src) {
+      const button = el('button', 'commercial-image-trigger'); button.type = 'button'; button.setAttribute('aria-label', item.title + ' ' + content.labels.enlarge);
+      const image = el('img'); image.src = item.src; image.alt = item.title; image.loading = 'lazy'; button.append(image);
+      button.addEventListener('click', () => { enlargedImage.src = item.src; enlargedImage.alt = item.title; enlargedCaption.textContent = item.title; dialog.showModal(); }); figure.append(button);
+    } else {
+      const placeholder = el('div', 'commercial-placeholder'); placeholder.append(el('span', '', item.type), el('strong', '', content.labels.placeholder)); figure.append(placeholder);
+    }
+    const caption = el('figcaption'); caption.append(el('p', 'commercial-deliverable-type', item.type), el('h3', '', item.title), el('p', '', item.description));
+    if (item.reconstructed) caption.append(el('p', 'commercial-reconstructed', content.labels.reconstructed));
+    figure.append(caption); gallery.append(figure);
+  });
+  deliverables.append(gallery); root.append(dialog);
+  const takeaways = section('takeaways'); content.takeaways.forEach(text => takeaways.append(el('p', '', text)));
+}
+
 const grid = document.querySelector('#project-grid');
 const categories = ['전체', 'AI 제품 기획', '운영 전략', '영업·마케팅'];
 function card(project, index) {
@@ -7,10 +58,15 @@ function card(project, index) {
   article.dataset.category = category;
   const visual = document.createElement('div');
   visual.className = 'project-visual';
-  visual.innerHTML = '<span>실제 산출물 업로드</span><small>공개 가능한 자료만 사용합니다.</small>';
+  if (index === 3 && commercialProject.thumbnail.src) {
+    const image = document.createElement('img'); image.src = commercialProject.thumbnail.src; image.alt = commercialProject.thumbnail.alt; visual.append(image);
+  } else {
+    visual.innerHTML = index === 3 ? '<span>제품 마케팅 · 현장 활동</span><small>산출물 이미지 준비 중</small>' : '<span>실제 산출물 업로드</span><small>공개 가능한 자료만 사용합니다.</small>';
+  }
   article.append(visual);
   for (const [className, text, tag] of [['category', category, 'p'], ['period', period, 'p'], ['', title, 'h3'], ['description', description, 'p'], ['result', result, 'p']]) {
     const el = document.createElement(tag); el.className = className; el.textContent = text; article.append(el);
+    if (index === 3 && tag === 'h3') { const english = document.createElement('p'); english.className = 'commercial-card-english'; english.textContent = commercialProject.englishTitle; article.append(english); }
   }
   const link = document.createElement('a');
   link.className = 'detail-link'; link.href = `project.html?id=${index + 1}`;
@@ -43,6 +99,9 @@ if (detail) {
     for (const [tag, className, text] of [['p','eyebrow',project[0]],['h1','',project[2]],['p','period',project[1]],['p','detail-lead',project[3]]]) {
       const el = document.createElement(tag); el.className = className; el.textContent = text; detail.append(el);
     }
+    if (id === 4) {
+      renderCommercialProject(detail, commercialProject);
+    } else {
     const detailData = projectDetails[id];
     if (detailData) {
       const metrics = document.createElement('ul'); metrics.className = 'detail-metrics';
@@ -71,6 +130,7 @@ if (detail) {
     }
     if (id !== 1) {
       const note = document.createElement('p'); note.className = 'detail-note'; note.textContent = '수치는 실제 프로젝트 또는 팀 성과이며, 개인 단독 성과가 아닙니다. 공개 가능한 프로젝트 개요만 소개합니다.'; detail.append(note);
+    }
     }
     const actions = document.createElement('div'); actions.className = 'actions';
     const next = document.createElement('a'); next.className = 'button'; next.href = `project.html?id=${id % projects.length + 1}`; next.textContent = '다음 프로젝트 →';
