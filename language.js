@@ -21,8 +21,9 @@ Object.assign(portfolioEnglishUI,{
   '치료 타임라인과 치료 경과 상세·용어 풀이 및 기존 기능 정의. 홈 화면은 상단 Product Evolution에 표시됩니다.':'Treatment timeline, treatment details, terminology, and feature definitions. The home screen appears in Product Evolution.'
 });
 function portfolioRoute(href, english=portfolioEnglish) {
-  const url=new URL(href,location.href);
+  const url=new URL(href,document.baseURI);
   if(url.origin!==location.origin)return href;
+  if(/\/en\/(?:index\.html)?$/.test(url.pathname))url.pathname=url.pathname.replace(/en\/(?:index\.html)?$/,'index.html');
   // Directory URLs serve index.html on GitHub Pages, including the site root.
   if(url.pathname.endsWith('/'))url.pathname+='index.html';
   if(!url.pathname.endsWith('.html'))return href;
@@ -32,6 +33,6 @@ function portfolioRoute(href, english=portfolioEnglish) {
     if(translated)url.searchParams.set('category',translated);
   }
   const file=url.pathname.split('/').pop().replace('-en.html','.html');
-  url.pathname=url.pathname.slice(0,url.pathname.lastIndexOf('/')+1)+(english?file.replace('.html','-en.html'):file);
-  return url.pathname.split('/').pop()+url.search+url.hash;
+  url.pathname=url.pathname.slice(0,url.pathname.lastIndexOf('/')+1)+(english?(file==='index.html'?'en/':file.replace('.html','-en.html')):file);
+  return url.pathname+url.search+url.hash;
 }

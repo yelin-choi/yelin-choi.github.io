@@ -100,16 +100,17 @@ if (copy || primaryCopy) {
   };
   [copy, primaryCopy].filter(Boolean).forEach(button => button.addEventListener('click', copyAddress));
 }
-const currentPage = location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('.site-header nav a').forEach(a => { if (portfolioRoute(a.getAttribute('href')) === currentPage) a.setAttribute('aria-current','page'); });
+const normalizedPage=pathname=>pathname.replace(/\/en\/(?:index\.html)?$/,'/index-en.html').split('/').pop()||'index.html';
+const currentPage = normalizedPage(location.pathname);
+document.querySelectorAll('.site-header nav a').forEach(a => { const target=new URL(portfolioRoute(a.href),document.baseURI);if (!target.hash&&normalizedPage(target.pathname) === currentPage) a.setAttribute('aria-current','page'); });
 
 // Keep navigation on the current release when older HTML remains in browser cache.
 document.querySelectorAll('a[href]').forEach(link => {
   const href = link.getAttribute('href');
   if (!href || href.startsWith('#')) return;
-  const target = new URL(href, location.href);
+  const target = new URL(href, document.baseURI);
   if (target.origin === location.origin && target.pathname.endsWith('.html')) {
-    target.searchParams.set('v', '20261208-icons-nav');
+    target.searchParams.set('v', '20261209-short-en');
     link.setAttribute('href', portfolioRoute(target.href));
   }
 });
